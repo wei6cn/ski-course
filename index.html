@@ -741,6 +741,10 @@ function openClip(c){
       onPlaybackRateChange:x=>{bSlow.textContent=x.data===1?'慢放':'原速'},
       onError:()=>fail('这段暂时放不了，等一下再点。'),
       onStateChange:x=>{if(x.data===0){p.seekTo(s,true);p.playVideo()}if(x.data===1){if(current&&current!==p)current.pauseVideo();current=p;if(box!==el){box=el;shut=false;fit()}}bPlay.textContent=x.data===1||x.data===3?'暂停':'播放'}}});
+    // scrolled out of sight: pause. The short wait lets a turn of the phone settle first.
+    let away=false,timer;const hide=()=>{if(away&&!el.classList.contains('full')&&p.pauseVideo)p.pauseVideo()};
+    new IntersectionObserver(x=>{away=!x[x.length-1].isIntersecting;clearTimeout(timer);if(away)timer=setTimeout(hide,400)}).observe(el.querySelector('.frame'));
+    p.addEventListener('onStateChange',x=>{if(x.data===1&&away){clearTimeout(timer);timer=setTimeout(hide,400)}});
     bShut.onclick=()=>{p.pauseVideo();shut=true;fit()};
     bPlay.onclick=()=>{if(p.getPlayerState()===1)p.pauseVideo();else p.playVideo()};
     bSlow.onclick=()=>{const slow=p.getPlaybackRate()===1;p.setPlaybackRate(slow?.5:1)};
