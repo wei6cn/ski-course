@@ -77,6 +77,15 @@ th{color:var(--soft);font-weight:500}
 .frame .wait{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;background:var(--tint)}.frame .wait[hidden]{display:none}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--pole)}
 .clip[data-open] .play{display:none}
+.shut{display:none}
+/* phone turned sideways: the playing clip fills the screen, buttons sit beside it so nothing covers the skier */
+html.wide{overflow:hidden;background:#000}html.wide body{background:#000}
+.screen.full{position:fixed;inset:0;z-index:50;background:#000;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) 5px;gap:4px 10px}
+.screen.full .frame{grid-area:1/1;aspect-ratio:auto;border-radius:0;background:#000}
+.screen.full .bar{grid-area:2/1;height:5px;background:#333}
+.screen.full .seg{grid-area:1/2/3/3;flex-direction:column;justify-content:center;flex-wrap:nowrap;padding-right:8px}
+.screen.full button{background:#1c1c1c;border-color:#555;color:#fff;padding:12px 10px}
+.screen.full .shut{display:block}
 .plan{list-style:none;padding:0;border-top:1px solid var(--line)}
 .plan a{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .plan b{color:var(--piste);font-variant-numeric:tabular-nums}
@@ -119,7 +128,7 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     <li><a href="#morning"><b>明早看</b><span>穿雪靴，坐缆车</span></a></li>
   </ol>
   <p class="soft">第 3 到第 5 天的内容，到前一晚再看。</p>
-  <p class="soft" id="vhint">有橙色按钮的是真人示范，点一下就播放，只放关键那一段，播完自动从头再来。不用看时间。YouTube 偶尔会先放广告，点画面里的 Skip，或者等它放完，就会接到这一段。要看什么，写在每段下面。</p>
+  <p class="soft" id="vhint">有橙色按钮的是真人示范，点一下就播放，只放关键那一段，播完自动从头再来。不用看时间。把手机横过来，就全屏看。竖回来，就回到小框。YouTube 偶尔会先放广告，点画面里的 Skip，或者等它放完，就会接到这一段。要看什么，写在每段下面。</p>
   <p class="soft">按双板写的。如果你学的是单板，告诉我，整套要换。</p>
 </header>
 
@@ -707,23 +716,33 @@ function anim(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!paused)cp=(c
 if(still){const redraw=()=>{cp=(cp+.2)%2;drawCoach()};pt=1.6;drawCoach();drawPit();$('hold').textContent='下一步';$('hold').onclick=redraw}else{cp=.55;pt=1.2;requestAnimationFrame(anim)}
 
 /* ---------- clips: each one plays only its own few seconds and loops ---------- */
-let ytLoad=null,current=null;
+let ytLoad=null,current=null,box=null,shut=false;
+const side=matchMedia('(orientation:landscape) and (max-height:520px)');
+function fit(){ // the player is never moved in the page, only restyled, so it keeps playing
+  const on=side.matches&&!shut&&box&&box.isConnected,was=document.querySelector('.screen.full');
+  if(was&&(!on||was!==box))was.classList.remove('full');
+  if(on)box.classList.add('full');
+  document.documentElement.classList.toggle('wide',!!on);
+  if(was&&!on)setTimeout(()=>was.closest('.clip').scrollIntoView({block:'center'}),150);
+}
+side.addEventListener('change',()=>{shut=false;if(side.matches&&!(current&&[1,3].includes(current.getPlayerState())))box=null;fit()});
 function youtube(){return ytLoad||(ytLoad=new Promise((ok,bad)=>{window.onYouTubeIframeAPIReady=ok;const x=document.createElement('script');x.src='https://www.youtube.com/iframe_api';x.onerror=()=>{ytLoad=null;x.remove();bad()};document.head.append(x)}))}
 function openClip(c){
   if(c.dataset.open)return;c.dataset.open='1';
-  const s=+c.dataset.s,e=+c.dataset.e,a=c.querySelector('a'),box=document.createElement('div');box.className='screen';
-  box.innerHTML='<div class="frame"><div class="slot"></div><p class="wait" role="status">正在加载…</p></div><div class="bar" aria-hidden="true"><i></i></div><div class="seg"><button type="button" class="main">播放</button><button type="button">慢放</button><button type="button">开声音</button></div>';
-  a.after(box);const wait=box.querySelector('.wait'),fill=box.querySelector('i'),[bPlay,bSlow,bSound]=box.querySelectorAll('button');
-  const fail=t=>{wait.textContent=t;wait.hidden=false;delete c.dataset.open;setTimeout(()=>{if(!c.dataset.open)box.remove()},3500)};
+  const s=+c.dataset.s,e=+c.dataset.e,a=c.querySelector('a'),el=document.createElement('div');el.className='screen';
+  el.innerHTML='<div class="frame"><div class="slot"></div><p class="wait" role="status">正在加载…</p></div><div class="bar" aria-hidden="true"><i></i></div><div class="seg"><button type="button" class="main">播放</button><button type="button">慢放</button><button type="button">开声音</button><button type="button" class="shut">关闭</button></div>';
+  a.after(el);const wait=el.querySelector('.wait'),fill=el.querySelector('i'),[bPlay,bSlow,bSound,bShut]=el.querySelectorAll('button');
+  const fail=t=>{wait.textContent=t;wait.hidden=false;delete c.dataset.open;setTimeout(()=>{if(!c.dataset.open)el.remove()},3500)};
   youtube().then(()=>{
-    const p=new YT.Player(box.querySelector('.slot'),{videoId:c.dataset.v,playerVars:{start:s,end:e+1,autoplay:1,mute:1,controls:0,disablekb:1,fs:0,rel:0,playsinline:1,iv_load_policy:3},events:{
+    const p=new YT.Player(el.querySelector('.slot'),{videoId:c.dataset.v,playerVars:{start:s,end:e+1,autoplay:1,mute:1,controls:0,disablekb:1,fs:0,rel:0,playsinline:1,iv_load_policy:3},events:{
       onReady:()=>{p.mute();p.playVideo();setTimeout(()=>{wait.hidden=true},300);
         setInterval(()=>{const t=p.getCurrentTime(),on=p.getPlayerState()===1;if(on&&(t>=e||t<s-1.5))p.seekTo(s,true);fill.style.width=Math.min(100,Math.max(0,(t-s)/(e-s)*100))+'%'},100)},
       onApiChange:()=>{try{p.unloadModule('captions')}catch(x){}},
       onPlaybackRateChange:x=>{bSlow.textContent=x.data===1?'慢放':'原速'},
       onError:()=>fail('这段暂时放不了，等一下再点。'),
-      onStateChange:x=>{if(x.data===0){p.seekTo(s,true);p.playVideo()}if(x.data===1){if(current&&current!==p)current.pauseVideo();current=p}bPlay.textContent=x.data===1||x.data===3?'暂停':'播放'}}});
-    bPlay.onclick=()=>p.getPlayerState()===1?p.pauseVideo():p.playVideo();
+      onStateChange:x=>{if(x.data===0){p.seekTo(s,true);p.playVideo()}if(x.data===1){if(current&&current!==p)current.pauseVideo();current=p;if(box!==el){box=el;shut=false;fit()}}bPlay.textContent=x.data===1||x.data===3?'暂停':'播放'}}});
+    bShut.onclick=()=>{p.pauseVideo();shut=true;fit()};
+    bPlay.onclick=()=>{if(p.getPlayerState()===1)p.pauseVideo();else p.playVideo()};
     bSlow.onclick=()=>{const slow=p.getPlaybackRate()===1;p.setPlaybackRate(slow?.5:1)};
     bSound.onclick=()=>{const m=p.isMuted();m?p.unMute():p.mute();bSound.textContent=m?'静音':'开声音'};
   },()=>fail('现在没有网络，片段放不了。有信号时再点。'));
