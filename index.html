@@ -62,6 +62,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;min-wid
 th,td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}
 th{color:var(--soft);font-weight:500}
 .say{background:var(--tint);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.words{margin:0;display:grid;gap:12px}.words dt{font-weight:700}.words dd{margin:0;font-size:16px;line-height:1.7}
 .vids{list-style:none;padding:0;display:flex;flex-direction:column;gap:14px}
 .clips{display:flex;flex-direction:column;gap:12px}
 .clip{background:var(--sheet);border:1px solid var(--line);border-left:5px solid var(--pole);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
@@ -89,33 +90,59 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
 <header>
   <h1>滑雪补课</h1>
   <p>第 2 到第 5 天。你现在平坡能刹住，坡一陡就吃力。缺的多半是一件事：<strong>把每个弯转完</strong>。今晚看懂，明天在缓坡上先练会，再上陡的。</p>
-  <ol class="cues" aria-label="明天只记三个字">
-    <li><b>压</b><div><strong>小腿压住靴舌</strong><span>害怕时人会往后坐，板头就不听话了。没有雪杖也一样，双手放身前，自己能看见手套。</span></div></li>
-    <li><b>踩</b><div><strong>踩住外侧脚</strong><span>往左转踩右脚，往右转踩左脚。</span></div></li>
-    <li><b>横</b><div><strong>转到板子横过来，再转下一个</strong><span>速度还快，就继续转，让板头微微朝上坡，会自己停下。</span></div></li>
-  </ol>
+  <ul class="cues" aria-label="一直要做的一个字，加每个弯的三拍">
+    <li><b>压</b><div><strong>从头到尾：小腿贴住雪靴前面</strong><span>一害怕人就往后坐，板子就不听话了。双手放在身前，自己看得见手套。</span></div></li>
+    <li><b>起</b><div><strong>第一拍：人站高一点，开始转</strong><span>两只脚一样重，两条腿一起往要去的方向拧。</span></div></li>
+    <li><b>踩</b><div><strong>第二拍：踩住外侧那只脚</strong><span>往左转踩右脚，往右转踩左脚。腿继续拧。</span></div></li>
+    <li><b>横</b><div><strong>第三拍：转到板子横过来，慢了再换弯</strong><span>还是快，就继续转，转到板头有点朝上坡，人会自己停。</span></div></li>
+  </ul>
   <h3>缆车上，1 分钟</h3>
+  <p class="soft">等护杆放下、坐稳了再拿手机，拿紧。</p>
   <ol class="plan">
-    <li><a href="#coachfig"><b>先看</b><span>跟练动画两轮，心里跟着念“放、踩、横”</span></a></li>
+    <li><a href="#coachfig"><b>先看</b><span>跟练动画看两轮，心里念“起、踩、横”</span></a></li>
     <li><a href="#panic"><b>再看</b><span>越来越快时怎么停</span></a></li>
     <li><a href="#fix"><b>刚滑完</b><span>哪里不对，挑一条，下一趟只改它</span></a></li>
   </ol>
-  <h3>今晚按这个顺序，约半小时</h3>
+  <h3>今晚只有 17 分钟，就看这四节</h3>
   <ol class="plan">
-    <li><a href="#why"><b>4 分钟</b><span>看懂为什么会越滑越快</span></a></li>
-    <li><a href="#turns"><b>7 分钟</b><span>一个弯怎么转，站起来跟动画做</span></a></li>
-    <li><a href="#body"><b>5 分钟</b><span>站姿、上半身和手</span></a></li>
-    <li><a href="#walking"><b>4 分钟</b><span>没有雪杖，走平地和过小坑</span></a></li>
-    <li><a href="#indoor"><b>12 分钟</b><span>室内练习，然后睡觉</span></a></li>
+    <li><a href="#words"><b>2 分钟</b><span>先认几个词，不然后面看不懂</span></a></li>
+    <li><a href="#start"><b>3 分钟</b><span>站在坡上，怎么起步</span></a></li>
+    <li><a href="#turns"><b>8 分钟</b><span>一个弯怎么转，站起来跟动画做</span></a></li>
+    <li><a href="#panic"><b>4 分钟</b><span>越来越快时怎么停</span></a></li>
   </ol>
-  <p class="soft">第 3 到第 5 天的内容，到前一晚再看。早看记不住。</p>
+  <h3>还有精神，再看这些</h3>
+  <ol class="plan">
+    <li><a href="#why"><b>3 分钟</b><span>为什么会越滑越快</span></a></li>
+    <li><a href="#body"><b>6 分钟</b><span>站姿、上半身和手</span></a></li>
+    <li><a href="#walking"><b>4 分钟</b><span>没有雪杖，怎么走、掉头、过小坑</span></a></li>
+    <li><a href="#indoor"><b>12 分钟</b><span>在房间里练</span></a></li>
+    <li><a href="#morning"><b>明早看</b><span>穿雪靴，坐缆车</span></a></li>
+  </ol>
+  <p class="soft">第 3 到第 5 天的内容，到前一晚再看。</p>
   <p class="soft" id="vhint">有橙色按钮的是真人示范，点一下就播放，只放关键那一段，播完自动从头再来。不用看时间。YouTube 偶尔会先放广告，点画面里的 Skip，或者等它放完，就会接到这一段。要看什么，写在每段下面。</p>
   <p class="soft">按双板写的。如果你学的是单板，告诉我，整套要换。</p>
 </header>
 
+<section id="words">
+  <h2>先认几个词</h2>
+  <figure>
+    <svg id="wordpic" viewBox="0 0 340 268" role="img" aria-label="从上往下看一个正在左转的人，标出板头、板尾、外侧脚和内侧脚"></svg>
+    <figcaption>从上往下看。他面朝坡底，也就是朝着图的下方，准备往他自己的左边转。所以他的右脚在图的左边。</figcaption>
+  </figure>
+  <dl class="words">
+    <div><dt>犁式</dt><dd>板头靠近，板尾分开，像一块披萨。脚跟往外推，三角形变大，就减速。脚跟收回来，就加速。</dd></div>
+    <div><dt>外侧脚</dt><dd>转弯时，在弯的外圈的那只脚。往左转，外侧是右脚。</dd></div>
+    <div><dt>靴舌</dt><dd>雪靴正面，贴着你小腿前侧的那一块。</dd></div>
+    <div><dt>后坐</dt><dd>屁股跑到脚跟后面，体重压在板尾。害怕时人人都会这样。</dd></div>
+    <div><dt>板子横过来</dt><dd>板头指着雪道旁边的树，不再指着坡底。横过来，再让钢边咬住雪，才停得稳。只横着、板底却平贴着雪，还是会往下滑。</dd></div>
+    <div><dt>上坡侧、下坡侧</dt><dd>横着站在坡上时，靠山顶的一边是上坡侧，靠坡底的一边是下坡侧。</dd></div>
+    <div><dt>立刃、放平</dt><dd>板底两边各有一条钢边。膝盖往一边靠，板子侧过来，钢边切进雪里，就抓住了，这叫立刃。板底平贴着雪，就会滑，这叫放平。</dd></div>
+  </dl>
+</section>
+
 <section id="why">
   <h2>为什么平坡刹得住，陡一点就刹不住</h2>
-  <p>同样宽的犁式，刹车力就那么大。坡陡了，往下拉你的力变大，超过刹车力，你就越滑越快。这时把腿撑得更开，只会更累。真正管用的是<strong>改变路线</strong>：板子横着的时候，坡几乎拉不动你。</p>
+  <p>同样宽的犁式，刹车力就那么大。坡陡了，往下拉你的力变大，超过刹车力，你就越滑越快。这时把腿撑得更开，也只能多刹一点，腿很快就累。真正管用的是<strong>改变路线</strong>：板子朝着坡底，坡一直拉着你加速。板子横过来，钢边咬住雪，坡就几乎拉不动你。每个弯都转到横，等于每个弯都刹一次车。</p>
   <figure>
     <div class="seg" role="group" aria-label="选择坡度">
       <button type="button" data-a="6" aria-pressed="false">第 1 天的缓坡</button>
@@ -128,35 +155,62 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
       <div><b>急着换弯</b><output id="o1"></output></div>
       <div><b>把弯转完</b><output id="o2"></output></div>
     </div>
-    <figcaption>从上往下看雪道，下方是坡底。线越橙，速度越快。换到“稍陡”再看左边那位。这是示意模拟，速度数字只用来互相比较。</figcaption>
+    <figcaption>从上往下看雪道，下方是坡底。线越蓝越慢，越橙越快。先点“第 1 天的缓坡”，三个人都没事。再点“稍陡”，前两个越来越橙，只有把弯转完的那个大半还是蓝的。这是示意模拟，数字只用来互相比较。</figcaption>
   </figure>
   <div class="clips">
-    <div class="clip" id="clip-1" data-v="hrUbJxSQiRc" data-s="29" data-e="50"><a href="https://wei6cn.github.io/ski-course/#clip-1"><span class="play" aria-hidden="true"></span><span><strong>圆弯和 Z 字弯</strong><small>21 秒，自动循环</small></span></a><p>她在雪上画了两种路线。看 Z 字为什么越来越快。</p></div>
-    <div class="clip" id="clip-2" data-v="hrUbJxSQiRc" data-s="297" data-e="335"><a href="https://wei6cn.github.io/ski-course/#clip-2"><span class="play" aria-hidden="true"></span><span><strong>同一个人，先错后对</strong><small>38 秒，自动循环</small></span></a><p>前半段往山里靠、往后坐，马上变成 Z 字，控制不住。后半段外手往下伸，弯立刻变圆。这就是你明天要的变化。</p></div>
+    <div class="clip" id="clip-1" data-v="hrUbJxSQiRc" data-s="29" data-e="50"><a href="https://wei6cn.github.io/ski-course/#clip-1"><span class="play" aria-hidden="true"></span><span><strong>圆弯和 Z 字弯</strong><small>21 秒，自动循环</small></span></a><p>她在雪上画了两种路线。圆弯会横着走一段，所以慢得下来。Z 字弯刚转一点就急着掉头，板头老朝着坡下，所以越来越快。</p></div>
+    <div class="clip" id="clip-2" data-v="hrUbJxSQiRc" data-s="297" data-e="335"><a href="https://wei6cn.github.io/ski-course/#clip-2"><span class="play" aria-hidden="true"></span><span><strong>同一个人，先错后对</strong><small>38 秒，自动循环</small></span></a><p>前半段她身体往山上靠、往后坐，弯马上变成 Z 字，控制不住。后半段她把外侧的手往下伸，体重回到外侧脚，弯就变圆了。明天你要的就是后半段。</p></div>
+  </div>
+</section>
+
+<section id="start">
+  <h2>站在坡上，怎么起步</h2>
+  <p>很多人第一个弯就慌，是因为还没站稳，板头已经朝下了。</p>
+  <ol class="steps">
+    <li><strong>先横着站稳。</strong>两只板都横在坡上，膝盖往靠山的一边靠一点，板底两侧的钢边咬住雪，人就不会自己溜走。</li>
+    <li><strong>抬头看上面。</strong>有人下来，就等他过去。再看好下面第一个弯在哪里转。</li>
+    <li><strong>陡一点的坡，斜着出发。</strong>小步把板头挪得稍微朝下一点，撑出一个小犁式，板子就会慢慢动起来。斜着滑两三米，再转第一个弯。不用正对着坡底。</li>
+    <li><strong>第一个弯往哪边转：</strong>往坡底那一边转。横着站时，坡底在你右手边，就往右转，踩左脚。坡底在左手边，就往左转，踩右脚。</li>
+    <li><strong>很缓的坡，才正对坡底出发。</strong>一边小步转身，一边把板尾撑开。犁式先撑好，再让板头朝下。</li>
+  </ol>
+  <p><strong>犁式多大合适：</strong>两个板头之间留一个拳头，板尾比肩膀宽一点点，这是小犁式，滑和转弯都用它。两只脚一样重。要刹车，再把脚跟继续往外推。</p>
+  <div class="clips">
+    <div class="clip" id="clip-24" data-v="n-UBie4Ioqo" data-s="273" data-e="301"><a href="https://wei6cn.github.io/ski-course/#clip-24"><span class="play" aria-hidden="true"></span><span><strong>小步转身，撑好犁式再出发</strong><small>28 秒，自动循环</small></span></a><p>看她挪得多小步。还没滑之前，犁式已经撑好了，所以一点不慌。她有杖，你没有也一样做。</p></div>
+    <div class="clip" id="clip-25" data-v="n-UBie4Ioqo" data-s="124" data-e="152"><a href="https://wei6cn.github.io/ski-course/#clip-25"><span class="play" aria-hidden="true"></span><span><strong>小犁式滑，大犁式停</strong><small>28 秒，自动循环</small></span></a><p>看两个脚跟怎么往外推。三角形小，慢慢滑。三角形大，就停。</p></div>
   </div>
 </section>
 
 <section id="turns">
   <h2>一个弯，拆开看</h2>
-  <p>以左转为例。橙色是你正踩着的那只板。第 1 步还踩着左脚，那是上个弯留下的。一开始左转就换到右脚，踩到底。</p>
+  <p>以左转为例，全程保持小犁式。橙色是你正踩着的那只板。第 1 步还踩着左脚，因为上一个弯是右转。</p>
   <figure>
     <svg id="turn" viewBox="0 0 340 400" role="img" aria-label="一个左转弯的五个位置，从横着滑，到板头朝下，再到板子重新横过来"></svg>
     <ol class="steps">
-      <li><strong>横着滑，看好下一个弯。</strong>速度舒服了才开始。</li>
-      <li><strong>人站高一点，让板头慢慢朝下。</strong>用脚尖和腿去指方向，肩膀别甩。</li>
-      <li><strong>板头朝下的一两秒最快，这是正常的。</strong>害怕和后坐都发生在这里。小腿压住靴舌，继续转。</li>
-      <li><strong>右脚踩实，像慢慢踩自行车踏板。</strong>左脚变轻。</li>
-      <li><strong>一直转到板子横过来，速度就掉了。</strong>还快？再多转一点，板头朝上坡，停。</li>
+      <li><strong>横着滑，看好下一个弯。</strong>慢到走路那么快，才开始转。体重还在左脚。</li>
+      <li><strong>起：人站高一点，两只脚尖一起往左拧。</strong>这一瞬间，两只脚一样重。腿伸直一些就行，小腿还是贴着靴舌，别往后仰。板头会慢慢转向坡下。</li>
+      <li><strong>板头朝下的一两秒最快，这是正常的。</strong>多数人在这里害怕，一后坐就转不动了。小腿贴住，继续往左拧。</li>
+      <li><strong>踩：体重慢慢移到右脚。</strong>整个右脚底踩实，大脚趾根那里最有感觉。左脚变轻，但不用抬起来。两条腿继续往左拧。</li>
+      <li><strong>横：转到板头指着雪道旁边的树。</strong>这时人已经慢了。还快就再转一点，转到板头有点朝上坡，会停。别转到正对着山顶，那样会往后溜。</li>
     </ol>
   </figure>
-  <p>节奏念出来：“<strong>放、踩、踩、踩、横</strong>”。多数人在第 4 步就急着换弯，所以一个比一个快。</p>
+  <p>滑的时候小声念：“<strong>起、踩、踩、踩、横</strong>”。“起”只有一下，“踩”要慢慢数三下。多数人踩一下就急着换弯，所以一个比一个快。</p>
+  <p><strong>拧和踩，两样都要。</strong>两条腿往弯的方向拧，板子才会转，像用膝盖和脚尖一起指路。踩住外侧脚，板子才抓得住雪。只踩不拧，转得很慢。只拧不踩，板子会打滑。</p>
+  <div class="clips">
+    <div class="clip" id="clip-26" data-v="n-UBie4Ioqo" data-s="401" data-e="416"><a href="https://wei6cn.github.io/ski-course/#clip-26"><span class="play" aria-hidden="true"></span><span><strong>两条腿一起拧</strong><small>15 秒，自动循环</small></span></a><p>看膝盖和脚尖一起指向一边。体重只往外侧脚多移一点点，身体没有歪。</p></div>
+  </div>
   <div class="clips">
     <div class="clip" id="clip-3" data-v="P8IydC8kxCk" data-s="74" data-e="94"><a href="https://wei6cn.github.io/ski-course/#clip-3"><span class="play" aria-hidden="true"></span><span><strong>左转一个弯，转到停</strong><small>20 秒，自动循环</small></span></a><p>看脚尖：一直往左指，直到板子完全横过来。他没有把犁式撑大，人自己停了。</p></div>
-    <div class="clip" id="clip-4" data-v="P8IydC8kxCk" data-s="104" data-e="117"><a href="https://wei6cn.github.io/ski-course/#clip-4"><span class="play" aria-hidden="true"></span><span><strong>右转一个弯，转到停</strong><small>13 秒，自动循环</small></span></a><p>同一个动作换边。明天的第二关就是这个。</p></div>
-    <div class="clip" id="clip-5" data-v="QXb9h8M2nys" data-s="228" data-e="254"><a href="https://wei6cn.github.io/ski-course/#clip-5"><span class="play" aria-hidden="true"></span><span><strong>像踩自行车一样换脚</strong><small>26 秒，自动循环</small></span></a><p>看他的重量从一只脚慢慢压到另一只脚，犁式的形状一直没变。</p></div>
+    <div class="clip" id="clip-4" data-v="P8IydC8kxCk" data-s="104" data-e="117"><a href="https://wei6cn.github.io/ski-course/#clip-4"><span class="play" aria-hidden="true"></span><span><strong>右转一个弯，转到停</strong><small>13 秒，自动循环</small></span></a><p>同一个动作换边。明天要过的第二关，就是这样转一个弯停住。</p></div>
+    <div class="clip" id="clip-5" data-v="QXb9h8M2nys" data-s="228" data-e="254"><a href="https://wei6cn.github.io/ski-course/#clip-5"><span class="play" aria-hidden="true"></span><span><strong>像踩自行车一样换脚</strong><small>26 秒，自动循环</small></span></a><p>看他的体重慢慢从一只脚换到另一只脚，像踩踏板，没有猛地一跺。犁式的大小一直没变。</p></div>
   </div>
+  <h3>两个弯，怎么接起来</h3>
+  <p>上一个弯转到横了、慢了，别急。横着滑一两秒，人站高一点，两只脚变得一样重，板头自己会往坡下走，这时再往另一边拧。中间这个“一样重”的瞬间，很多人会漏掉。</p>
+  <div class="clips">
+    <div class="clip" id="clip-27" data-v="n-UBie4Ioqo" data-s="472" data-e="500"><a href="https://wei6cn.github.io/ski-course/#clip-27"><span class="play" aria-hidden="true"></span><span><strong>一个弯，停一拍，再下一个</strong><small>28 秒，自动循环</small></span></a><p>看两个弯中间，她有一下是站直的，两脚一样重，然后才拧向另一边。</p></div>
+  </div>
+  <p><strong>快滑到雪道边了：</strong>离边上还有三四米，就开始下一个弯。来不及就别换弯了，照原来的方向一直转到板头有点朝上坡，停下，小步转身再出发。</p>
   <h3>跟练：站起来，跟它一起做</h3>
-  <p>这是从你背后看的视角，它的左就是你的左。脚下的橙色越长，那只脚踩得越重。先看两轮，再跟着做 10 个弯。</p>
+  <p>这是从你背后看的视角，它的左就是你的左。脚下的橙色块越长，那只脚踩得越重。右上角的小图是你在坡上的位置。先看两轮，再跟着做 10 个弯：看到“起”就站高，看到“踩”就慢慢压到外侧脚，外侧的手比另一只低一点，看到“横”就停一拍。</p>
   <figure id="coachfig">
     <canvas id="coach" width="660" height="700" role="img" aria-label="跟练动画：从背后看一个人连续左转和右转，显示两只脚的压力、双手高度和口令"></canvas>
     <div class="seg" role="group" aria-label="跟练速度"><button type="button" data-r="0.55" aria-pressed="true">慢</button><button type="button" data-r="1" aria-pressed="false">实际节奏</button><button type="button" id="hold">暂停</button></div>
@@ -164,37 +218,41 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
 </section>
 
 <section id="body">
-  <h2>后坐：最常见，也最要命</h2>
+  <h2>站姿：别往后坐</h2>
+  <p>害怕时，人会本能地离坡底远一点，屁股就往后坐。可是体重一到板尾，板头就轻了，想转也转不动，反而更快。</p>
   <figure>
     <div class="two">
       <svg id="bad" viewBox="0 0 170 190" role="img" aria-label="错误姿势：臀部在脚后面，重量压在板尾"></svg>
       <svg id="ok" viewBox="0 0 170 190" role="img" aria-label="正确姿势：小腿前压，重量在脚中间"></svg>
     </div>
-    <figcaption>虚线是重心落点。后坐时重量在板尾，板头发飘，想转也转不动。正确时重心在脚掌正上方，身体跟坡面垂直，所以站在坡上会觉得“比平时更往下坡倾”。这个感觉是对的。</figcaption>
+    <figcaption>虚线是体重落在哪里。左边落在脚跟后面，右边落在脚掌上。坡是斜的，人也要跟着往坡下斜一点。你会觉得自己太靠前了，其实刚好。</figcaption>
   </figure>
-  <p><strong>自查：</strong>大腿前侧烧得厉害，多半在后坐。滑行中轻轻弹两下膝盖，弹不起来，也是后坐。</p>
-  <p><strong>别只弯腰。</strong>要弯的是脚踝和膝盖，上身保持自然。</p>
+  <ol class="steps">
+    <li><strong>怎么站：</strong>原地轻轻跳一下，落地时的姿势就差不多对了。在房间或平地上，没穿板子时试。</li>
+    <li><strong>弯哪里：</strong>先弯脚踝，让小腿压到靴舌，膝盖跟着弯。别只弯腰，弯腰时屁股反而更靠后。</li>
+    <li><strong>滑着怎么自查：</strong>在缓坡上轻轻弹两下膝盖。弹得起来，站对了。弹不动，就是在后坐。大腿前侧又酸又烧，也多半是后坐。</li>
+  </ol>
   <div class="clips">
     <div class="clip" id="clip-6" data-v="xwRRbIcY5mY" data-s="15" data-e="42"><a href="https://wei6cn.github.io/ski-course/#clip-6"><span class="play" aria-hidden="true"></span><span><strong>后坐长什么样</strong><small>27 秒，自动循环</small></span></a><p>先认出错误的样子。对照一下，你害怕时是不是这样。</p></div>
-    <div class="clip" id="clip-7" data-v="xwRRbIcY5mY" data-s="63" data-e="88"><a href="https://wei6cn.github.io/ski-course/#clip-7"><span class="play" aria-hidden="true"></span><span><strong>怎么改：弯脚踝，压靴舌</strong><small>25 秒，自动循环</small></span></a><p>只看他的脚踝和小腿。小腿和背大致平行。</p></div>
+    <div class="clip" id="clip-7" data-v="xwRRbIcY5mY" data-s="63" data-e="88"><a href="https://wei6cn.github.io/ski-course/#clip-7"><span class="play" aria-hidden="true"></span><span><strong>怎么改：弯脚踝，压靴舌</strong><small>25 秒，自动循环</small></span></a><p>只看他的脚踝和小腿：脚踝一弯，小腿就压到靴子前面。从侧面看，小腿和背差不多平行。</p></div>
   </div>
 </section>
 
 <section id="upper">
   <h2>上半身和手，一处一处来</h2>
-  <p>上半身的任务只有一个：让重量稳稳落在外侧脚。转弯是腿的活。</p>
+  <p>转弯靠腿。上半身只要做到不捣乱：手在身前，肩膀不甩，体重稳稳落在外侧脚。今晚先看“手”，其余的可以明天坐缆车时再看。</p>
   <h3>手：像端着托盘</h3>
   <figure>
     <div class="two"><svg id="hb" viewBox="0 0 170 190" role="img" aria-label="错误：手垂在身后，人被带着往后坐"></svg><svg id="hg" viewBox="0 0 170 190" role="img" aria-label="正确：双手在身前，腰和肋骨之间的高度"></svg></div>
-    <figcaption>手肘离开身体一拳，双手比肩略宽，高度在腰和肋骨之间，掌心相对。眼睛看前方时，余光里要有两只手套。没有雪杖时，手最容易垂到身后，人就跟着后坐。</figcaption>
+    <figcaption>手肘离身体一个拳头，双手比肩宽一点，抬到肚子和肋骨之间，掌心相对。眼睛看前面时，余光里要有两只手套。没有雪杖，手很容易垂下去、跑到身后，人就跟着往后坐。</figcaption>
   </figure>
   <div class="clips">
     <div class="clip" id="clip-8" data-v="xwRRbIcY5mY" data-s="126" data-e="148"><a href="https://wei6cn.github.io/ski-course/#clip-8"><span class="play" aria-hidden="true"></span><span><strong>双手的位置</strong><small>22 秒，自动循环</small></span></a><p>看他把手从身侧移到身前，重心马上往前来。</p></div>
   </div>
-  <h3>外侧的手往下，内侧的手别掉到身后</h3>
+  <h3>肩膀：外侧低一点，别往弯里倒</h3>
   <figure>
     <div class="two"><svg id="lb" viewBox="0 0 170 190" role="img" aria-label="错误：左转时身体往左倒，重量落在左脚"></svg><svg id="lg" viewBox="0 0 170 190" role="img" aria-label="正确：左转时右手和右肩略低，重量落在右脚"></svg></div>
-    <figcaption>从背后看左转。人会本能地往弯里倒，重量就跑到里面那只脚，刹车没了。正确是右肩、右手略低，像右手要去摸右膝外侧，右侧腰有一点挤压感。右转全部反过来。</figcaption>
+    <figcaption>从背后看左转。像骑自行车那样往弯里倒，体重就跑到内侧的左脚，右脚抓不住雪，速度就控制不住。应该让右肩和右手低一点，像右手要去摸右膝外侧，右边的腰有点被夹住的感觉。两只手都还在身前，只是右手低一点，别弯腰去够。右转全部反过来。</figcaption>
   </figure>
   <div class="clips">
     <div class="clip" id="clip-9" data-v="xwRRbIcY5mY" data-s="174" data-e="208"><a href="https://wei6cn.github.io/ski-course/#clip-9"><span class="play" aria-hidden="true"></span><span><strong>往弯里倒，和压住外侧</strong><small>34 秒，自动循环</small></span></a><p>前面是错的，后面是对的。看外侧那只手慢慢放低。</p></div>
@@ -203,31 +261,31 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
   <h3>胸口和肩膀：腿先转，肩后到</h3>
   <figure>
     <div class="two"><svg id="cb" viewBox="0 0 170 170" role="img" aria-label="错误：肩膀先甩过去，板子还没转"></svg><svg id="cg" viewBox="0 0 170 170" role="img" aria-label="正确：板子先转，胸口留在偏坡下的方向"></svg></div>
-    <figcaption>从上往下看，坡底在下方，蓝色箭头是胸口的方向。用肩膀甩弯，板子会突然打滑，下一个弯就来不及。让脚尖先走，胸口始终比板子更朝坡下一点。</figcaption>
+    <figcaption>从上往下看，坡底在下方，蓝色箭头是胸口的方向。左边是肩膀先甩过去，板子才被带着走，容易突然打滑。右边是脚先转。弯转到后半段，板子已经横了，胸口还稍微朝着坡下，这样下一个弯马上就能转。</figcaption>
   </figure>
   <div class="clips">
     <div class="clip" id="clip-11" data-v="CLR0E_fGxgc" data-s="384" data-e="412"><a href="https://wei6cn.github.io/ski-course/#clip-11"><span class="play" aria-hidden="true"></span><span><strong>用脚指方向，别用上身带</strong><small>28 秒，自动循环</small></span></a><p>看他先演示肩膀带头的错法，再演示脚先转。</p></div>
   </div>
   <h3>眼睛和呼吸</h3>
-  <p>眼睛看下一个弯的位置，大约前面两三个弯远。低头看板尖，背会弓，重心会往后跑。每个弯踩下去时呼气，憋气会让腿变硬。</p>
+  <p>眼睛看你要去的地方，也就是下一个弯，大约前面十米。低头看板头，背会弓起来，人就容易往后坐。每次“踩”的时候慢慢呼气，憋着气腿会变硬。</p>
   <h3>没有雪杖，正好练这三样</h3>
   <ol class="steps">
     <li><strong>端托盘：</strong>整趟假装端着一盘水，不能洒。治手乱甩和肩膀带头。</li>
     <li><strong>外手按外膝：</strong>左转时右手按在右膝外侧，右转时左手按左膝。治往弯里倒，最快见效。</li>
     <li><strong>飞机翅膀：</strong>两臂平伸，转弯时外侧的翅膀低一点。治肩膀太僵。</li>
   </ol>
-  <p class="soft">都在缓坡上做，每样一趟。明天只挑“外手按外膝”也够了。</p>
+  <p class="soft">都在你觉得很轻松的缓坡上做，每样一趟。“外手按外膝”是练习用的夸张动作，只为了找到踩外侧脚的感觉。滑一趟就好，之后两只手都回到身前。明天只练这一样也够了。</p>
 </section>
 
 <section id="walking">
-  <h2>没有雪杖，平地怎么走，小坑怎么过</h2>
-  <p>初学班先不发杖很常见，好处是逼你用脚控制板子。平地走不动，多半是把滑雪板当鞋子走：脚抬起来，往后一蹬，板子就打滑。记住两句：<strong>平地是滑着走，上坡要靠板边咬住雪</strong>。</p>
+  <h2>没有雪杖，怎么走、怎么掉头、怎么过小坑</h2>
+  <p>初学班先不发杖很常见，好处是逼你用脚控制板子。平地走不动，多半是像穿鞋那样走：抬脚，往后一蹬，板子就打滑。记住两句：<strong>平地是滑着走，上坡要靠钢边咬住雪</strong>。</p>
   <figure>
     <svg id="walk" viewBox="0 0 340 230" role="img" aria-label="从上往下看三种走法：平地拖着滑，外八字上坡，横着一步步上坡"></svg>
     <ol class="steps">
-      <li><strong>平地：拖着滑。</strong>板子不离雪，小腿压靴舌，两脚轮流往前推，步子小。往前推左脚时，右脚内侧踩住雪，别让它往后溜。</li>
-      <li><strong>小上坡：外八字。</strong>板头分开，板尾靠近但别踩到。两脚往内侧立，用板子内边咬住雪，小步往上走。打滑就把八字开大，膝盖再往里压。</li>
-      <li><strong>坑边太陡：横着上。</strong>板子跟坡完全横过来，两只板的上坡边都咬住雪。上面的脚迈一小步，踩稳，下面的脚跟上。最慢，也最稳。</li>
+      <li><strong>平地：拖着滑。</strong>板子不离雪，小腿压靴舌，两脚轮流往前推，步子小。推左脚时，右脚踩实，脚内侧用点力，别让它往后溜。</li>
+      <li><strong>小上坡：外八字。</strong>板头分开，板尾靠近但别踩到。膝盖往里压，让两只板内侧的钢边咬住雪，小步往上走。打滑就把八字开大一点。</li>
+      <li><strong>坑边太陡：横着上。</strong>板子完全横过来，膝盖往上坡侧靠，钢边咬住雪。上面的脚迈一小步，踩稳，下面的脚再跟上。最慢，也最稳。</li>
     </ol>
   </figure>
   <div class="clips">
@@ -235,101 +293,168 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     <div class="clip" id="clip-13" data-v="1rKZI1F05ik" data-s="220" data-e="247"><a href="https://wei6cn.github.io/ski-course/#clip-13"><span class="play" aria-hidden="true"></span><span><strong>横着上坡</strong><small>27 秒，自动循环</small></span></a><p>看膝盖往山上靠，板边咬住雪，所以不会滑下去。</p></div>
     <div class="clip" id="clip-14" data-v="1rKZI1F05ik" data-s="257" data-e="281"><a href="https://wei6cn.github.io/ski-course/#clip-14"><span class="play" aria-hidden="true"></span><span><strong>外八字上坡</strong><small>24 秒，自动循环</small></span></a><p>板头分开，膝盖往里压，像鸭子走路。</p></div>
   </div>
+  <h3>原地掉头</h3>
+  <p>板尾别动，板头一点一点挪，像钟表的指针。先挪一只，另一只跟上，每步只挪一个巴掌宽。步子一大，两只板就会踩到一起。在坡上掉头，先找平一点的地方。</p>
+  <div class="clips">
+    <div class="clip" id="clip-28" data-v="1rKZI1F05ik" data-s="201" data-e="215"><a href="https://wei6cn.github.io/ski-course/#clip-28"><span class="play" aria-hidden="true"></span><span><strong>小步掉头</strong><small>14 秒，自动循环</small></span></a><p>看步子有多小。他提醒的是：别让板头或板尾交叉。</p></div>
+  </div>
   <h3>过小坑：同一个坑，两种结果</h3>
+  <p>这里说的小坑，是雪道上先往下、再往上的一小段。</p>
   <figure>
     <canvas id="pit" width="660" height="330" role="img" aria-label="过小坑动画：放松膝盖保持速度能冲过去；进坑前刹车会卡在坑里往回溜，这时要马上把板子横过来"></canvas>
     <figcaption id="pitcap">先看冲过去的，再看卡住的怎么自救。</figcaption>
   </figure>
-  <p><strong>过小坑：</strong>进坑前别刹车，两板平行，膝盖放软，小腿压住，借着速度冲上对面。前面有人就等他走远再进。冲不上去、快停的那一刻，马上把板子横过来，不然会倒滑。然后横着一步步上去。</p>
-  <p><strong>开始往后溜：</strong>别往后坐。板头往外分成大外八，膝盖往里压。</p>
-  <p class="soft">腿累了别逞强，脱板走几步完全可以。排队时也可以请教练或同学拉一把。</p>
+  <ol class="steps">
+    <li><strong>能绕就绕。</strong>坑大、看不清另一边，或者前面有人，就先停下，绕过去或横着走过去。</li>
+    <li><strong>小坑可以冲过去。</strong>进坑前别刹车，两只板并排，跟肩膀一样宽。膝盖放软，小腿贴住靴舌，借着速度上对面。</li>
+    <li><strong>冲不上去，快停的那一刻，</strong>马上小步把板子横过来，再一步步横着走上去。</li>
+    <li><strong>已经往后溜了：</strong>别往后坐。板头往外打开，成大外八字，膝盖往里压，让钢边咬住雪。来不及，就往侧面坐倒。</li>
+  </ol>
+  <p class="soft">腿累了别逞强，在平地脱掉板子走几步，完全可以。排队时也可以请教练或同学拉一把。</p>
 </section>
 
 <section id="indoor">
   <h2>今晚，房间里练 12 分钟</h2>
   <ol class="steps">
-    <li><strong>压靴舌，3 分钟。</strong>雪靴在身边就穿上扣好，没有就穿袜子。脚踝往前弯，小腿顶住前面，停 3 秒，做 15 次。再故意后坐一次，记住两种感觉的差别。</li>
-    <li><strong>踩外脚，3 分钟。</strong>双脚摆成内八。重量移到右脚，左脚跟能轻轻抬起，停 3 秒，心里念“左转”。换边念“右转”。各 10 次，直到不用想。</li>
-    <li><strong>腿转，肩不转，3 分钟。</strong>扶着桌子，穿袜子站在光滑地面上，胸口对着墙，两脚一起往左转，再往右转。平行刹车靠的就是这个动作。</li>
-    <li><strong>跟着<a href="#turns">跟练动画</a>滑，3 分钟。</strong>双手端好，念“放、踩、踩、踩、横”，跟着换脚，外手同时往下。最后闭眼再做 6 个弯。每个弯都想到板子横过来、慢下来，再开始下一个。</li>
+    <li><strong>压靴舌，3 分钟。</strong>雪靴在身边就穿上扣好，没有就穿袜子。脚踝往前弯，让小腿压到靴舌，停 3 秒，做 15 次。穿袜子就让膝盖往前超过脚尖，脚跟不离地。最后故意往后坐一次，记住两种感觉的差别。</li>
+    <li><strong>踩外脚，3 分钟。</strong>双脚摆成内八，就是犁式。体重移到右脚，左脚轻得能抬起脚跟，停 3 秒，心里念“左转”。换到左脚，念“右转”。各 10 次，做到不用想就知道踩哪只。</li>
+    <li><strong>腿转，肩不转，3 分钟。</strong>双手扶稳桌子，穿袜子站在光滑一点的地面上，胸口对着墙，两脚一起往左转，再往右转。明天转弯用它，第 5 天的平行刹车也用它。</li>
+    <li><strong>跟着<a href="#turns">跟练动画</a>滑，3 分钟。</strong>双手端好，念“起、踩、踩、踩、横”，跟着换脚，外侧的手同时低一点。最后不看动画，自己再做 6 个弯。每个弯都想到板子横过来、慢下来，再开始下一个。</li>
   </ol>
+</section>
+
+<section id="morning">
+  <h2>明早：穿雪靴，坐缆车</h2>
+  <h3>雪靴扣好，小腿才压得住</h3>
+  <ol class="steps">
+    <li><strong>只穿一层滑雪长袜。</strong>裤脚和秋裤都别塞进靴子里，会硌小腿。</li>
+    <li><strong>脚跟往后磕两下，</strong>让脚跟坐到最里面。</li>
+    <li><strong>先扣脚踝那颗，再扣最上面那颗，</strong>这两颗要贴紧。脚背和脚尖的，扣上就行。</li>
+    <li><strong>检查：</strong>膝盖往前弯，小腿碰得到靴舌，脚跟不抬起来，脚趾还能动。脚发麻，就松一格。</li>
+  </ol>
+  <h3>椅子缆车</h3>
+  <ol class="steps">
+    <li><strong>上：</strong>闸门一开，马上滑到停止线，板头朝正前方。回头看椅子过来，一只手扶住椅子边，它碰到你的腿就坐下。</li>
+    <li><strong>坐稳，</strong>跟旁边的人说一声，再放护杆。</li>
+    <li><strong>快到了：</strong>抬起护杆，板头翘起来一点。</li>
+    <li><strong>下：</strong>板子碰到雪，到了标着下车的地方就站起来，手轻推一下椅子。两只板并排，直着滑出去。</li>
+    <li><strong>别一下车就撑犁式，</strong>板尾会绊到旁边的人。滑出几米，周围空了再减速，然后赶紧离开出口。</li>
+  </ol>
+  <p class="soft">第一次坐，可以跟工作人员说：“First time, slow please.” 在出口摔倒了，先往旁边挪开，再站起来。</p>
+  <div class="clips">
+    <div class="clip" id="clip-29" data-v="B8U5dpZiQp8" data-s="102" data-e="131"><a href="https://wei6cn.github.io/ski-course/#clip-29"><span class="play" aria-hidden="true"></span><span><strong>坐上去</strong><small>29 秒，自动循环</small></span></a><p>看他先滑到线上，再回头，一只手碰到椅子才坐。</p></div>
+    <div class="clip" id="clip-30" data-v="B8U5dpZiQp8" data-s="139" data-e="175"><a href="https://wei6cn.github.io/ski-course/#clip-30"><span class="play" aria-hidden="true"></span><span><strong>下来</strong><small>36 秒，自动循环</small></span></a><p>看他站起来，手推一下椅子，两只板一直并排，离开人群才减速。</p></div>
+  </div>
+  <h3>厢式缆车和魔毯</h3>
+  <ol class="steps">
+    <li><strong>厢式缆车：</strong>先在外面脱板，两只板底对底扣在一起，竖着拿，别横着扛，会打到后面的人。板子放在车厢外的架子里，或者跟着别人拿进去。到站拿好板子，走到空地再穿。</li>
+    <li><strong>魔毯：</strong>就是雪地上的传送带。穿着板慢慢走上去，两只板并排，站着别动，膝盖放松。到头会把你送出去，马上往旁边让开。</li>
+  </ol>
+  <h3>拖牵：圆盘拉着你上坡</h3>
+  <p>圆盘夹在两腿之间，<strong>站着让它拉，别坐下去</strong>，它撑不住你的体重。两只板并排，板头朝前，膝盖放松。到了平的地方再松手，马上往旁边让开。中途摔了，先松手，再离开拖道。</p>
+  <div class="clips">
+    <div class="clip" id="clip-31" data-v="B8U5dpZiQp8" data-s="33" data-e="58"><a href="https://wei6cn.github.io/ski-course/#clip-31"><span class="play" aria-hidden="true"></span><span><strong>拖牵怎么站</strong><small>25 秒，自动循环</small></span></a><p>看他一直是站着的，让板子自己往上滑。</p></div>
+  </div>
 </section>
 
 <section id="day2">
   <h2>明天，第 2 天：先过三关，再上陡坡</h2>
-  <p>先热身，再在缓坡上过后面三关。都过了，加难度就不怕。没过，就跟教练要求多练一趟，这比硬上学得快。</p>
+  <p>跟着教练的安排走，把这三关放进头几趟缓坡里做，不用另外找时间。都过了，再加难度就有底。没过，就请教练让你在缓坡上多滑一趟。</p>
   <ul class="checks">
-    <li><label><input type="checkbox" id="d2w"><span><strong>热身：平地拖着滑 20 步，横着上坡 10 步</strong><span>左右两边都做。横着上坡，练的就是第 3 天横滑要用的板边。</span></span></label></li>
-    <li><label><input type="checkbox" id="d2a"><span><strong>指哪停哪</strong><span>选一个点，用犁式停在那里。3 次中 3 次。</span></span></label></li>
-    <li><label><input type="checkbox" id="d2b"><span><strong>用转弯停下来（最重要）</strong><span>只转一个弯，一直转到板头微微朝上坡，自己停住。左右各 3 次，腿不要越撑越宽。</span></span></label></li>
-    <li><label><input type="checkbox" id="d2c"><span><strong>连续 6 个弯，速度不变</strong><span>第 6 个弯跟第 1 个一样慢，才算过。</span></span></label></li>
+    <li><label><input type="checkbox" id="d2w"><span><strong>热身：平地拖着滑 20 步，横着上坡 10 步</strong><span>做法在<a href="#walking">这一节</a>，左右两边都做。横着上坡，练的就是第 3 天横滑要用的板边。</span></span></label></li>
+    <li><label><input type="checkbox" id="d2a"><span><strong>第一关：指哪停哪</strong><span>选雪上的一个点，用犁式停在那里，连着成功 3 次。停过头了，就是脚跟推得太晚。</span></span></label></li>
+    <li><label><input type="checkbox" id="d2b"><span><strong>第二关：用转弯停下来（最重要）</strong><span>只转一个弯，一直转到板头有点朝上坡，自己停住。左右各 3 次。如果是靠把犁式撑得很大才停住，不算，说明弯还没转够。</span></span></label></li>
+    <li><label><input type="checkbox" id="d2c"><span><strong>第三关：连续 6 个弯，速度不变</strong><span>第 6 个弯跟第 1 个一样慢，才算过。越来越快，就在每个“横”那里多停一拍。</span></span></label></li>
   </ul>
   <h3>到了更陡的坡</h3>
   <ol class="steps">
-    <li><strong>第一趟：转一个，停一次。</strong>不连弯。整条坡被你切成一小段一小段，每段你都已经会了。</li>
+    <li><strong>第一趟：转一个，停一次。</strong>斜着出发，转一个弯，停住，看好，再转下一个。整条坡就切成了一小段一小段，每段你都会。</li>
     <li><strong>第二趟：连两个弯，停一次。</strong>然后三个。</li>
     <li><strong>眼睛看下一个弯的位置，</strong>别看坡底，也别看板尖。</li>
-    <li><strong>每趟只练一个字。</strong>这趟只管“压”，下趟只管“踩”。三个一起想，一个也做不好。</li>
+    <li><strong>每趟只练一个字。</strong>这趟只管“压”，下趟只管“踩”。几个字一起想，一个也做不好。</li>
+    <li><strong>腿抖了就停。</strong>横着站在雪道边上歇一分钟。腿没力气，人就会往后坐。</li>
   </ol>
+  <p class="soft">意大利的雪道按颜色分：蓝色最容易，红色中等，黑色最难。这几天都在蓝道上练。有人叫你去红道，先问教练。</p>
 </section>
 
 <section id="panic">
   <h2>越来越快、慌了，怎么办</h2>
   <div class="stop">
-    <p><strong>只做一件事：接着转，转到板头朝上坡。</strong>不要换弯，不要直着往下硬刹，不要往后坐。</p>
-    <p><strong>实在停不住：</strong>往侧后方、靠山的一边坐倒，手收在身前，别用手去撑。</p>
-    <p><strong>站起来：</strong>先把板子放到身体的下坡侧，横着，再起身。起不来就脱掉一只板。</p>
-    <p><strong>坡真的太陡：</strong>停在雪道边上，叫教练。横滑下去，或脱板沿边走下去，都不丢人。</p>
+    <p><strong>只做一件事：选一边，一直转，转到板头有点朝上坡。</strong>停住时，板子差不多还是横着的。别转到正对着山顶，那样会往后溜。</p>
+    <p><strong>选哪边：</strong>人少、地方宽的那一边。</p>
+    <p><strong>怎么做：</strong>往左停，就踩住右脚，两条腿一直往左拧。往右停，就踩住左脚，一直往右拧。心里只念那只脚：“右脚、右脚、右脚。”</p>
+    <p><strong>别做这些：</strong>别换弯，别往后坐，别直着往下硬撑。板头一直朝着坡底，速度很难降下来。</p>
   </div>
+  <ol class="steps">
+    <li><strong>还是停不住，就主动坐倒。</strong>往侧面、靠上坡的一边坐，手收在身前，别用手去撑地。这比撞上人或树好得多。</li>
+    <li><strong>摔倒后站起来：</strong>先把两只板放到身体的下坡侧，横在坡上，这样不会溜。翻过身，胸口朝着雪，两只手撑在雪上，一点点往板头方向挪，挪到站得稳了再直起身。</li>
+    <li><strong>还是起不来，就脱一只板：</strong>脱靠山那只，用手把靴跟后面那块往下按。那条腿跪到身体下面，撑着站起来</li>
+    <li><strong>重新穿板：</strong>板子横在坡上，先穿下坡侧那只，再穿上坡侧那只。先把靴底的雪磕掉，脚尖插进去，脚跟用力踩下，听到“咔”。</li>
+    <li><strong>坡太陡，不敢滑：</strong>横着站稳，叫教练。也可以横着往下挪：下面的脚先迈一小步，踩稳，上面的脚跟上。别为了走下去在陡坡中间把两只板都脱掉，靴底很滑，板子也可能溜走。</li>
+  </ol>
   <div class="clips">
     <div class="clip" id="clip-15" data-v="QXb9h8M2nys" data-s="383" data-e="416"><a href="https://wei6cn.github.io/ski-course/#clip-15"><span class="play" aria-hidden="true"></span><span><strong>停不下来就一直转</strong><small>33 秒，自动循环</small></span></a><p>最重要的保命动作。看他不换弯，一直转到朝上坡，自己停住。</p></div>
-    <div class="clip" id="clip-16" data-v="WQbkZydXsMU" data-s="84" data-e="126"><a href="https://wei6cn.github.io/ski-course/#clip-16"><span class="play" aria-hidden="true"></span><span><strong>摔倒后站起来</strong><small>42 秒，自动循环</small></span></a><p>先把板子横在身体下坡侧，手撑雪，慢慢往板头方向走，再站直。你没有雪杖也能做。</p></div>
-    <div class="clip" id="clip-17" data-v="WQbkZydXsMU" data-s="129" data-e="160"><a href="https://wei6cn.github.io/ski-course/#clip-17"><span class="play" aria-hidden="true"></span><span><strong>还是起不来，就脱一只板</strong><small>31 秒，自动循环</small></span></a><p>没有杖就用手按后面的固定器。</p></div>
+    <div class="clip" id="clip-16" data-v="WQbkZydXsMU" data-s="84" data-e="126"><a href="https://wei6cn.github.io/ski-course/#clip-16"><span class="play" aria-hidden="true"></span><span><strong>摔倒后站起来</strong><small>42 秒，自动循环</small></span></a><p>看三步：板子横到身体下坡侧，胸口朝雪，两只手撑着，一点点往板头方向挪，人就站起来了。她没用雪杖，你也能做。</p></div>
+    <div class="clip" id="clip-17" data-v="WQbkZydXsMU" data-s="129" data-e="160"><a href="https://wei6cn.github.io/ski-course/#clip-17"><span class="play" aria-hidden="true"></span><span><strong>还是起不来，就脱一只板</strong><small>31 秒，自动循环</small></span></a><p>固定器就是卡住雪靴的那套装置。没有杖，就用手把后面那块往下按，靴子就松开了。</p></div>
   </div>
-  <p class="soft">停要停在边上，别停在窄处或别人看不见的地方。重新出发前，先看上方。前面的人有优先权，你负责避开他们。摔后膝盖或头不对劲，当天就停，去看医生。</p>
+  <p class="soft">休息时停在雪道边上，别停在窄的地方，也别停在一个小坡包的正下方，上面的人看不见你。你前面的人优先，要由你避开他们。摔倒后膝盖或头不对劲，当天就别滑了，去看医生。</p>
 </section>
 
 <section>
   <h2>第 5 天能平行刹车吗</h2>
-  <p><strong>能，但看你指哪一种。</strong>在宽敞的缓蓝道上，中低速，至少一边能并着板停住：我觉得有机会，前提是第 3 天能学会横滑。在陡坡上、高速、说停就停、两边都行：5 天不现实，别拿它保命。这几天的保命招数一直是“转到朝上坡”。</p>
+  <p><strong>能，但看你指哪一种。</strong>平行刹车，就是两只板并排，一起转横，把人停住，不用犁式。</p>
+  <p>在又宽又缓的蓝道上，速度不快，至少一边能停住：有机会，前提是第 3 天能学会横滑。在陡坡上、速度快、两边都能说停就停：5 天不现实。所以这几天遇到危险，一直用“转到板头朝上坡”。</p>
   <figure>
     <svg id="pstop" viewBox="0 0 340 330" role="img" aria-label="平行刹车四个动作：并板滑行，站高，双脚同转，下蹲立刃"></svg>
     <ol class="steps">
-      <li><strong>并板滑，速度慢。</strong></li>
-      <li><strong>站高一点，</strong>板子变轻。</li>
+      <li><strong>两只板并排，慢慢滑。</strong></li>
+      <li><strong>站高一点，</strong>板子会变轻，这时才转得动。</li>
       <li><strong>双脚一起转横，</strong>胸口还朝坡下。</li>
-      <li><strong>膝盖弯下去，两块板同时往山里立，</strong>重量大半在下面那只脚。雪被刮起来，停。</li>
+      <li><strong>膝盖弯下去，往上坡侧靠，</strong>两只板的钢边一起咬住雪。体重大半在下坡侧那只脚。雪被刮起来，人就停了。</li>
     </ol>
   </figure>
-  <p>它由三块拼成：转弯停、横滑、转脚。所以下面每天正好补一块。</p>
+  <p>它由三个动作拼成：第 2 天的转弯停、第 3 天的横滑、第 4 天的双脚一起转。每天补一块，第 5 天拼起来。</p>
 
   <div class="day">
     <h3>第 3 天：横滑，学会“放”和“抓”</h3>
+    <p>横滑，就是板子一直横着，人慢慢往坡下滑。放平板子就滑，立刃就停。学会它，也多了一个下陡坡的安全办法。</p>
     <figure>
       <div class="two">
         <svg id="grip" viewBox="0 0 170 150" role="img" aria-label="立刃：板子的上坡边切进雪里，停住"></svg>
         <svg id="slip" viewBox="0 0 170 150" role="img" aria-label="放平：板底贴着坡面，横着往下滑"></svg>
       </div>
-      <figcaption>板子横着站在坡上，从前面看过去。膝盖往山里靠，板边切进雪，停住。膝盖稍微往坡下松，板底放平，人就横着滑下去。</figcaption>
+      <figcaption>板子横着站在坡上，从前面看过去。膝盖往上坡侧靠，钢边切进雪，停住。膝盖稍微往坡下松，板底放平，人就横着滑下去。</figcaption>
     </figure>
-    <p>找一小段稍陡、人少的地方，太平了反而滑不动。胸口微微朝坡下，重量在下面那只脚。上面那只板最爱往外撇成犁式，留意它。双手照样端在身前，下坡侧的肩膀和手略低。</p>
+    <ol class="steps">
+      <li><strong>找一小段稍陡、人少的地方，</strong>太平了反而滑不动。先看上面有没有人。</li>
+      <li><strong>横着站稳，</strong>两只板并排，跟肩膀差不多宽。双手端在身前，胸口稍微朝坡下，体重多放在下坡侧那只脚。</li>
+      <li><strong>放：</strong>膝盖往坡下松一点点，板底变平，板子就开始往下滑。只松一点，别猛松。</li>
+      <li><strong>抓：</strong>滑了一米左右，膝盖往上坡侧靠回来，停住。</li>
+    </ol>
+    <p><strong>最常见的三个错：</strong>身体往山上靠，下面那只脚就没劲了。上面那只板偷偷往外撇，变回犁式。人往前或往后溜，说明体重偏了，回到脚掌中间。</p>
   <div class="clips">
     <div class="clip" id="clip-18" data-v="svdHhgdu0lY" data-s="28" data-e="66"><a href="https://wei6cn.github.io/ski-course/#clip-18"><span class="play" aria-hidden="true"></span><span><strong>立刃停住，放平下滑</strong><small>38 秒，自动循环</small></span></a><p>只看膝盖：往山上靠就停，往坡下松就滑。</p></div>
     <div class="clip" id="clip-19" data-v="svdHhgdu0lY" data-s="113" data-e="150"><a href="https://wei6cn.github.io/ski-course/#clip-19"><span class="play" aria-hidden="true"></span><span><strong>重量放在下面那只脚</strong><small>37 秒，自动循环</small></span></a><p>看她错误时往山里靠，改正时把下面的肩膀放低。</p></div>
     <div class="clip" id="clip-20" data-v="CLR0E_fGxgc" data-s="294" data-e="331"><a href="https://wei6cn.github.io/ski-course/#clip-20"><span class="play" aria-hidden="true"></span><span><strong>放、抓、放、抓</strong><small>37 秒，自动循环</small></span></a><p>近看两块板：始终往同一个方向斜。</p></div>
-    <div class="clip" id="clip-21" data-v="QXb9h8M2nys" data-s="452" data-e="486"><a href="https://wei6cn.github.io/ski-course/#clip-21"><span class="play" aria-hidden="true"></span><span><strong>犁式转弯，末尾并板停</strong><small>34 秒，自动循环</small></span></a><p>第 3 天的第二关。上面那条腿变轻了，板子才并过来。</p></div>
+    <div class="clip" id="clip-21" data-v="QXb9h8M2nys" data-s="452" data-e="486"><a href="https://wei6cn.github.io/ski-course/#clip-21"><span class="play" aria-hidden="true"></span><span><strong>犁式转弯，末尾并板停</strong><small>34 秒，自动循环</small></span></a><p>第 3 天的第二关。弯快转完时，他踩住外侧脚，上面那条腿变轻，板子就自己并过来了。</p></div>
   </div>
     <ul class="checks">
       <li><label><input type="checkbox" id="d3a"><span><strong>放、抓、放、抓</strong><span>横滑两米，停住，连做 5 次。左右两边都要。</span></span></label></li>
-      <li><label><input type="checkbox" id="d3b"><span><strong>转弯末尾，上面那只板自己并过来</strong><span>外脚踩住，等里面那只脚变轻，再让它并拢。做到这一步，你已经在慢速平行停了。</span></span></label></li>
+      <li><label><input type="checkbox" id="d3b"><span><strong>转弯末尾，上面那只板自己并过来</strong><span>外侧脚踩住，等内侧那只脚变轻，再让它并过来，别硬拉。做到这一步，离平行刹车就只差双脚一起转了。</span></span></label></li>
     </ul>
   </div>
 
   <div class="day">
     <h3>第 4 天：双脚一起转</h3>
-    <p>先横着滑，不朝下。站高，双脚往上坡方向一转，弯膝，立刃，停。身体留在原来的方向，像端着两杯水。熟了以后，出发角度才一点点朝下。第 4 天常常最累，也最容易受伤，下午腿软就收工。</p>
+    <ol class="steps">
+      <li><strong>先横着滑。</strong>两只板并排，板头几乎不朝下，慢慢滑起来。</li>
+      <li><strong>站高一点，</strong>板子变轻。</li>
+      <li><strong>两只脚一起往上坡方向拧。</strong>手和胸口不动，像端着两杯水。</li>
+      <li><strong>膝盖弯下去，往上坡侧靠，</strong>钢边咬住雪，停。</li>
+    </ol>
+    <p>左右两边都练。能稳稳停住了，出发时板头才稍微朝下一点。到第 4 天腿通常已经很累，累了最容易受伤，下午腿软就收工。</p>
   <div class="clips">
-    <div class="clip" id="clip-22" data-v="0e7-mNDgIXw" data-s="21" data-e="58"><a href="https://wei6cn.github.io/ski-course/#clip-22"><span class="play" aria-hidden="true"></span><span><strong>横着滑，双脚一转，停</strong><small>37 秒，自动循环</small></span></a><p>看顺序：站高，转脚，再压下去。身体和手一直没转。</p></div>
+    <div class="clip" id="clip-22" data-v="0e7-mNDgIXw" data-s="21" data-e="58"><a href="https://wei6cn.github.io/ski-course/#clip-22"><span class="play" aria-hidden="true"></span><span><strong>横着滑，双脚一转，停</strong><small>37 秒，自动循环</small></span></a><p>看顺序：站高，转脚，再把膝盖弯下去。身体和手一直没跟着转。</p></div>
     <div class="clip" id="clip-23" data-v="0e7-mNDgIXw" data-s="60" data-e="88"><a href="https://wei6cn.github.io/ski-course/#clip-23"><span class="play" aria-hidden="true"></span><span><strong>换另一边，再快一点</strong><small>28 秒，自动循环</small></span></a><p>速度稍快，雪会被刮起来。</p></div>
   </div>
     <ul class="checks">
@@ -340,7 +465,7 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
 
   <div class="day">
     <h3>第 5 天：把它拿下</h3>
-    <p>上午腿最新鲜时练，选宽、缓、软的雪，先确认上方没人。从斜着滑开始，每成功三次，出发方向再朝下一点。失败两次，就退回上一个角度。</p>
+    <p>上午腿最新鲜时练，选又宽又缓、雪比较软的地方，先看上面没有人。还是从横着滑开始，每成功三次，出发时板头再朝下一点。失败两次，就退回上一步。</p>
     <ul class="checks">
       <li><label><input type="checkbox" id="d5a"><span><strong>斜着往下滑，并板停，好用的一边</strong><span>5 次中 3 次，就算达成。</span></span></label></li>
       <li><label><input type="checkbox" id="d5b"><span><strong>另一边也停住一次</strong><span>这是加分题。</span></span></label></li>
@@ -354,11 +479,14 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     <thead><tr><th>你的感觉</th><th>多半是因为</th><th>下一趟只改这个</th></tr></thead>
     <tbody>
       <tr><td>一个弯比一个快</td><td>没转完就换弯</td><td>每个弯横过来，数“一、二”再换</td></tr>
-      <tr><td>想转，板子不听</td><td>后坐，或刃立得太狠</td><td>压靴舌，脚下放平一点，用脚尖指方向</td></tr>
+      <tr><td>想转，板子不动</td><td>后坐，或膝盖往里夹得太紧</td><td>先站高一点，小腿贴靴舌，再拧脚尖</td></tr>
       <tr><td>只会往一边转</td><td>另一边不敢踩外脚</td><td>弱的那边单独练，转一个停一次</td></tr>
-      <tr><td>板头交叉</td><td>两脚太近，或重量不均</td><td>板尖之间留一个苹果的距离</td></tr>
-      <tr><td>大腿烧</td><td>后坐，一直撑大犁式</td><td>站高些，用转弯减速，横着时放松</td></tr>
-      <tr><td>身体先转，板子没跟上</td><td>用肩膀甩</td><td>胸口朝坡下，只转腿</td></tr>
+      <tr><td>板头交叉</td><td>两脚太近，或重量不均</td><td>板头之间留一个拳头</td></tr>
+      <tr><td>大腿烧</td><td>后坐，或一直撑着大犁式</td><td>站高些，靠转弯减速，板子横着时歇一下</td></tr>
+      <tr><td>身体先转，板子没跟上</td><td>用肩膀甩</td><td>双手端在身前不动，只转腿</td></tr>
+      <tr><td>停下来后，自己又往下溜</td><td>板子没有完全横，或板底是平的</td><td>板子横过来，膝盖往上坡侧靠</td></tr>
+      <tr><td>到了硬雪或冰面，板子打滑</td><td>一紧张就猛刹</td><td>别急着刹，站稳滑过去，到软一点的雪再转</td></tr>
+      <tr><td>小腿前侧疼</td><td>靴子太松，或裤脚塞在里面</td><td>按“穿雪靴”那一节重新扣一次</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -376,7 +504,7 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
 
 <section>
   <h2>片段来自哪里</h2>
-  <p class="soft">真人示范都在原频道播放：Inspirational Skiing、Maison Sport、Alpine Tutorials with George、Ski with Emily、SKNG Ski School、REI。动画、图解和练法是给你单独做的。</p>
+  <p class="soft">真人示范都在原频道播放：Inspirational Skiing、Maison Sport、Alpine Tutorials with George、Ski with Emily、SKNG Ski School、REI。坐缆车、起步、接弯和摔倒起身的步骤，也参考了他们的讲解。动画、图解和练法是给你单独做的。</p>
 </section>
 
 <section>
@@ -411,6 +539,10 @@ const downhill=(x,y)=>`<g stroke="var(--soft)" stroke-width="2" fill="none"><pat
    ph.map(([t,w,o,dx,dy],i)=>{const[x,y]=P(t);return skier(x,y,t,w,o)+num(x+dx,y+dy,i+1)}).join('')+
    `<text x="112" y="${P(0)[1]-6}" font-size="14">最快，别后坐</text><text x="112" y="${P(0)[1]+14}" font-size="14">压住靴舌</text><text x="198" y="388" font-size="14">横过来，慢了</text>`;
 })();
+$('wordpic').innerHTML=downhill(312,36)+skier(165,128,0,.75,'R',3.4)+
+ `<g stroke="var(--soft)" stroke-width="1.5"><path d="M146 200L120 224M112 74L84 58M100 118H124M206 118H230"/></g><g font-size="15" font-weight="700"><text x="92" y="240" text-anchor="middle">板头</text><text x="66" y="54" text-anchor="middle">板尾</text>
+ <text x="96" y="114" text-anchor="end" style="fill:var(--pole)">外侧脚</text><text x="96" y="132" text-anchor="end" font-size="13" font-weight="400">右脚，踩这只</text><text x="236" y="114">内侧脚</text><text x="236" y="132" font-size="13" font-weight="400">左脚，变轻</text></g>
+ <path d="M176 212c6 26 34 34 62 32m-11 -8l12 8-11 9" fill="none" stroke="var(--piste)" stroke-width="4" stroke-linecap="round"/><text x="250" y="249" font-size="14">往左转</text>`;
 $('pstop').innerHTML=downhill(312,40)+
  skier(80,42,18,0,'')+num(38,42,1)+`<text x="128" y="47" font-size="14">并板滑行</text>`+
  skier(100,118,18,0,'',1.45)+num(38,118,2)+`<text x="148" y="123" font-size="14">站高，板变轻</text>`+
@@ -530,7 +662,7 @@ function drawCoach(){
   const turn=Math.floor(cp)%2,u=cp%1,d=turn?-1:1; // d=+1: left turn, right foot outside
   const th=-82+164*smooth(.02,.86,u),w=smooth(.1,.42,u),load=d*(-.62+1.45*w),tilt=d*(-.55+1.45*w);
   const q=rear({load:Math.max(-.9,Math.min(.9,load)),tilt:Math.max(-1,Math.min(1,tilt)),roll:d*13*Math.sin(rad(th)),bend:.55-.5*Math.sin(Math.PI*smooth(0,.32,u))+.35*smooth(.35,.7,u),wedge:.75});
-  const word=u<.2?'放':u<.78?'踩':'横',tip=u<.2?'站高一点，板头慢慢朝下':u<.78?(d>0?'踩右脚，右手往下':'踩左脚，左手往下'):'板子横了，慢了，再换弯';
+  const word=u<.2?'起':u<.78?'踩':'横',tip=u<.2?'站高一点，两脚尖一起拧':u<.78?(d>0?'踩右脚，右手低一点':'踩左脚，左手低一点'):'板子横了，停一拍，再换弯';
   const I=css('--ink'),B=css('--piste'),O=css('--pole'),S=css('--soft'),Ln=css('--line');
   k.fillStyle=css('--tint');k.fillRect(0,0,660,700);
   txt(k,word,90,128,104,O);txt(k,d>0?'左转':'右转',90,176,30,I);txt(k,tip,330,676,30,I);
