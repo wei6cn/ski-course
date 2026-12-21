@@ -70,7 +70,12 @@ th{color:var(--soft);font-weight:500}
 .play{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pole);display:grid;place-items:center}
 .play::after{content:"";border-left:14px solid var(--snow);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
 .clip p{font-size:15px;line-height:1.65}
-.clip iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px;display:block}
+.screen{display:flex;flex-direction:column;gap:10px}
+.frame{position:relative;aspect-ratio:16/9;background:var(--tint);border-radius:8px;overflow:hidden}
+.frame iframe,.frame .slot{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame .wait{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;background:var(--tint)}.frame .wait[hidden]{display:none}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--pole)}
+.clip[data-open] .play{display:none}
 .plan{list-style:none;padding:0;border-top:1px solid var(--line)}
 .plan a{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .plan b{color:var(--piste);font-variant-numeric:tabular-nums}
@@ -104,7 +109,7 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     <li><a href="#indoor"><b>12 分钟</b><span>室内练习，然后睡觉</span></a></li>
   </ol>
   <p class="soft">第 3 到第 5 天的内容，到前一晚再看。早看记不住。</p>
-  <p class="soft" id="vhint">橙色条是真人示范，点开会从关键那一秒开始，看到写着的时间就停。英文讲解，要看什么我都用中文写在下面。</p>
+  <p class="soft" id="vhint">有橙色按钮的是真人示范，点一下就播放，只放关键那一段，播完自动从头再来。不用看时间。要看什么，写在每段下面。</p>
   <p class="soft">按双板写的。如果你学的是单板，告诉我，整套要换。</p>
 </header>
 
@@ -126,8 +131,8 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     <figcaption>从上往下看雪道，下方是坡底。线越橙，速度越快。换到“稍陡”再看左边那位。这是示意模拟，速度数字只用来互相比较。</figcaption>
   </figure>
   <div class="clips">
-    <div class="clip" data-v="hrUbJxSQiRc" data-s="29" data-e="50"><a href="https://www.youtube.com/watch?v=hrUbJxSQiRc&amp;t=29s"><span class="play" aria-hidden="true"></span><span><strong>圆弯和 Z 字弯</strong><small>0:29 到 0:50，21 秒</small></span></a><p>她在雪上画了两种路线。看 Z 字为什么越来越快。</p></div>
-    <div class="clip" data-v="hrUbJxSQiRc" data-s="297" data-e="335"><a href="https://www.youtube.com/watch?v=hrUbJxSQiRc&amp;t=297s"><span class="play" aria-hidden="true"></span><span><strong>同一个人，先错后对</strong><small>4:57 到 5:35，38 秒</small></span></a><p>前半段往山里靠、往后坐，马上变成 Z 字，控制不住。后半段外手往下伸，弯立刻变圆。这就是你明天要的变化。</p></div>
+    <div class="clip" id="clip-1" data-v="hrUbJxSQiRc" data-s="29" data-e="50"><a href="https://wei6cn.github.io/ski-course/#clip-1"><span class="play" aria-hidden="true"></span><span><strong>圆弯和 Z 字弯</strong><small>21 秒，自动循环</small></span></a><p>她在雪上画了两种路线。看 Z 字为什么越来越快。</p></div>
+    <div class="clip" id="clip-2" data-v="hrUbJxSQiRc" data-s="297" data-e="335"><a href="https://wei6cn.github.io/ski-course/#clip-2"><span class="play" aria-hidden="true"></span><span><strong>同一个人，先错后对</strong><small>38 秒，自动循环</small></span></a><p>前半段往山里靠、往后坐，马上变成 Z 字，控制不住。后半段外手往下伸，弯立刻变圆。这就是你明天要的变化。</p></div>
   </div>
 </section>
 
@@ -146,9 +151,9 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
   </figure>
   <p>节奏念出来：“<strong>放、踩、踩、踩、横</strong>”。多数人在第 4 步就急着换弯，所以一个比一个快。</p>
   <div class="clips">
-    <div class="clip" data-v="P8IydC8kxCk" data-s="74" data-e="94"><a href="https://www.youtube.com/watch?v=P8IydC8kxCk&amp;t=74s"><span class="play" aria-hidden="true"></span><span><strong>左转一个弯，转到停</strong><small>1:14 到 1:34，20 秒</small></span></a><p>看脚尖：一直往左指，直到板子完全横过来。他没有把犁式撑大，人自己停了。</p></div>
-    <div class="clip" data-v="P8IydC8kxCk" data-s="104" data-e="117"><a href="https://www.youtube.com/watch?v=P8IydC8kxCk&amp;t=104s"><span class="play" aria-hidden="true"></span><span><strong>右转一个弯，转到停</strong><small>1:44 到 1:57，13 秒</small></span></a><p>同一个动作换边。明天的第二关就是这个。</p></div>
-    <div class="clip" data-v="QXb9h8M2nys" data-s="196" data-e="252"><a href="https://www.youtube.com/watch?v=QXb9h8M2nys&amp;t=196s"><span class="play" aria-hidden="true"></span><span><strong>像踩自行车一样换脚</strong><small>3:16 到 4:12，56 秒</small></span></a><p>看他的重量从一只脚慢慢压到另一只脚，犁式的形状一直没变。</p></div>
+    <div class="clip" id="clip-3" data-v="P8IydC8kxCk" data-s="74" data-e="94"><a href="https://wei6cn.github.io/ski-course/#clip-3"><span class="play" aria-hidden="true"></span><span><strong>左转一个弯，转到停</strong><small>20 秒，自动循环</small></span></a><p>看脚尖：一直往左指，直到板子完全横过来。他没有把犁式撑大，人自己停了。</p></div>
+    <div class="clip" id="clip-4" data-v="P8IydC8kxCk" data-s="104" data-e="117"><a href="https://wei6cn.github.io/ski-course/#clip-4"><span class="play" aria-hidden="true"></span><span><strong>右转一个弯，转到停</strong><small>13 秒，自动循环</small></span></a><p>同一个动作换边。明天的第二关就是这个。</p></div>
+    <div class="clip" id="clip-5" data-v="QXb9h8M2nys" data-s="228" data-e="254"><a href="https://wei6cn.github.io/ski-course/#clip-5"><span class="play" aria-hidden="true"></span><span><strong>像踩自行车一样换脚</strong><small>26 秒，自动循环</small></span></a><p>看他的重量从一只脚慢慢压到另一只脚，犁式的形状一直没变。</p></div>
   </div>
   <h3>跟练：站起来，跟它一起做</h3>
   <p>这是从你背后看的视角，它的左就是你的左。脚下的橙色越长，那只脚踩得越重。先看两轮，再跟着做 10 个弯。</p>
@@ -170,8 +175,8 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
   <p><strong>自查：</strong>大腿前侧烧得厉害，多半在后坐。滑行中轻轻弹两下膝盖，弹不起来，也是后坐。</p>
   <p><strong>别只弯腰。</strong>要弯的是脚踝和膝盖，上身保持自然。</p>
   <div class="clips">
-    <div class="clip" data-v="xwRRbIcY5mY" data-s="15" data-e="42"><a href="https://www.youtube.com/watch?v=xwRRbIcY5mY&amp;t=15s"><span class="play" aria-hidden="true"></span><span><strong>后坐长什么样</strong><small>0:15 到 0:42，27 秒</small></span></a><p>先认出错误的样子。对照一下，你害怕时是不是这样。</p></div>
-    <div class="clip" data-v="xwRRbIcY5mY" data-s="63" data-e="106"><a href="https://www.youtube.com/watch?v=xwRRbIcY5mY&amp;t=63s"><span class="play" aria-hidden="true"></span><span><strong>怎么改：弯脚踝，压靴舌</strong><small>1:03 到 1:46，43 秒</small></span></a><p>只看他的脚踝和小腿。小腿和背大致平行。</p></div>
+    <div class="clip" id="clip-6" data-v="xwRRbIcY5mY" data-s="15" data-e="42"><a href="https://wei6cn.github.io/ski-course/#clip-6"><span class="play" aria-hidden="true"></span><span><strong>后坐长什么样</strong><small>27 秒，自动循环</small></span></a><p>先认出错误的样子。对照一下，你害怕时是不是这样。</p></div>
+    <div class="clip" id="clip-7" data-v="xwRRbIcY5mY" data-s="63" data-e="88"><a href="https://wei6cn.github.io/ski-course/#clip-7"><span class="play" aria-hidden="true"></span><span><strong>怎么改：弯脚踝，压靴舌</strong><small>25 秒，自动循环</small></span></a><p>只看他的脚踝和小腿。小腿和背大致平行。</p></div>
   </div>
 </section>
 
@@ -184,7 +189,7 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     <figcaption>手肘离开身体一拳，双手比肩略宽，高度在腰和肋骨之间，掌心相对。眼睛看前方时，余光里要有两只手套。没有雪杖时，手最容易垂到身后，人就跟着后坐。</figcaption>
   </figure>
   <div class="clips">
-    <div class="clip" data-v="xwRRbIcY5mY" data-s="126" data-e="148"><a href="https://www.youtube.com/watch?v=xwRRbIcY5mY&amp;t=126s"><span class="play" aria-hidden="true"></span><span><strong>双手的位置</strong><small>2:06 到 2:28，22 秒</small></span></a><p>看他把手从身侧移到身前，重心马上往前来。</p></div>
+    <div class="clip" id="clip-8" data-v="xwRRbIcY5mY" data-s="126" data-e="148"><a href="https://wei6cn.github.io/ski-course/#clip-8"><span class="play" aria-hidden="true"></span><span><strong>双手的位置</strong><small>22 秒，自动循环</small></span></a><p>看他把手从身侧移到身前，重心马上往前来。</p></div>
   </div>
   <h3>外侧的手往下，内侧的手别掉到身后</h3>
   <figure>
@@ -192,8 +197,8 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     <figcaption>从背后看左转。人会本能地往弯里倒，重量就跑到里面那只脚，刹车没了。正确是右肩、右手略低，像右手要去摸右膝外侧，右侧腰有一点挤压感。右转全部反过来。</figcaption>
   </figure>
   <div class="clips">
-    <div class="clip" data-v="xwRRbIcY5mY" data-s="168" data-e="212"><a href="https://www.youtube.com/watch?v=xwRRbIcY5mY&amp;t=168s"><span class="play" aria-hidden="true"></span><span><strong>往弯里倒，和压住外侧</strong><small>2:48 到 3:32，44 秒</small></span></a><p>前面是错的，后面是对的。看外侧那只手慢慢放低。</p></div>
-    <div class="clip" data-v="P8IydC8kxCk" data-s="166" data-e="214"><a href="https://www.youtube.com/watch?v=P8IydC8kxCk&amp;t=166s"><span class="play" aria-hidden="true"></span><span><strong>肩膀移到外侧脚上方</strong><small>2:46 到 3:34，48 秒</small></span></a><p>他右转时左肩往左脚靠，左转时右肩往右脚靠，速度就稳住了。</p></div>
+    <div class="clip" id="clip-9" data-v="xwRRbIcY5mY" data-s="174" data-e="208"><a href="https://wei6cn.github.io/ski-course/#clip-9"><span class="play" aria-hidden="true"></span><span><strong>往弯里倒，和压住外侧</strong><small>34 秒，自动循环</small></span></a><p>前面是错的，后面是对的。看外侧那只手慢慢放低。</p></div>
+    <div class="clip" id="clip-10" data-v="P8IydC8kxCk" data-s="188" data-e="214"><a href="https://wei6cn.github.io/ski-course/#clip-10"><span class="play" aria-hidden="true"></span><span><strong>肩膀移到外侧脚上方</strong><small>26 秒，自动循环</small></span></a><p>他先用身体比划，再滑一个右转：左肩往左脚靠，速度就稳住了。</p></div>
   </div>
   <h3>胸口和肩膀：腿先转，肩后到</h3>
   <figure>
@@ -201,7 +206,7 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     <figcaption>从上往下看，坡底在下方，蓝色箭头是胸口的方向。用肩膀甩弯，板子会突然打滑，下一个弯就来不及。让脚尖先走，胸口始终比板子更朝坡下一点。</figcaption>
   </figure>
   <div class="clips">
-    <div class="clip" data-v="CLR0E_fGxgc" data-s="376" data-e="418"><a href="https://www.youtube.com/watch?v=CLR0E_fGxgc&amp;t=376s"><span class="play" aria-hidden="true"></span><span><strong>用脚指方向，别用上身带</strong><small>6:16 到 6:58，42 秒</small></span></a><p>看他先演示肩膀带头的错法，再演示脚先转。</p></div>
+    <div class="clip" id="clip-11" data-v="CLR0E_fGxgc" data-s="384" data-e="412"><a href="https://wei6cn.github.io/ski-course/#clip-11"><span class="play" aria-hidden="true"></span><span><strong>用脚指方向，别用上身带</strong><small>28 秒，自动循环</small></span></a><p>看他先演示肩膀带头的错法，再演示脚先转。</p></div>
   </div>
   <h3>眼睛和呼吸</h3>
   <p>眼睛看下一个弯的位置，大约前面两三个弯远。低头看板尖，背会弓，重心会往后跑。每个弯踩下去时呼气，憋气会让腿变硬。</p>
@@ -226,9 +231,9 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     </ol>
   </figure>
   <div class="clips">
-    <div class="clip" data-v="1rKZI1F05ik" data-s="188" data-e="201"><a href="https://www.youtube.com/watch?v=1rKZI1F05ik&amp;t=188s"><span class="play" aria-hidden="true"></span><span><strong>平地拖着滑</strong><small>3:08 到 3:21，13 秒</small></span></a><p>他手里有杖，你忽略杖，只看脚：板子一直贴着雪往前推。</p></div>
-    <div class="clip" data-v="1rKZI1F05ik" data-s="220" data-e="247"><a href="https://www.youtube.com/watch?v=1rKZI1F05ik&amp;t=220s"><span class="play" aria-hidden="true"></span><span><strong>横着上坡</strong><small>3:40 到 4:07，27 秒</small></span></a><p>看膝盖往山上靠，板边咬住雪，所以不会滑下去。</p></div>
-    <div class="clip" data-v="1rKZI1F05ik" data-s="257" data-e="281"><a href="https://www.youtube.com/watch?v=1rKZI1F05ik&amp;t=257s"><span class="play" aria-hidden="true"></span><span><strong>外八字上坡</strong><small>4:17 到 4:41，24 秒</small></span></a><p>板头分开，膝盖往里压，像鸭子走路。</p></div>
+    <div class="clip" id="clip-12" data-v="1rKZI1F05ik" data-s="188" data-e="201"><a href="https://wei6cn.github.io/ski-course/#clip-12"><span class="play" aria-hidden="true"></span><span><strong>平地拖着滑</strong><small>13 秒，自动循环</small></span></a><p>他手里有杖，你忽略杖，只看脚：板子一直贴着雪往前推。</p></div>
+    <div class="clip" id="clip-13" data-v="1rKZI1F05ik" data-s="220" data-e="247"><a href="https://wei6cn.github.io/ski-course/#clip-13"><span class="play" aria-hidden="true"></span><span><strong>横着上坡</strong><small>27 秒，自动循环</small></span></a><p>看膝盖往山上靠，板边咬住雪，所以不会滑下去。</p></div>
+    <div class="clip" id="clip-14" data-v="1rKZI1F05ik" data-s="257" data-e="281"><a href="https://wei6cn.github.io/ski-course/#clip-14"><span class="play" aria-hidden="true"></span><span><strong>外八字上坡</strong><small>24 秒，自动循环</small></span></a><p>板头分开，膝盖往里压，像鸭子走路。</p></div>
   </div>
   <h3>过小坑：同一个坑，两种结果</h3>
   <figure>
@@ -277,9 +282,9 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     <p><strong>坡真的太陡：</strong>停在雪道边上，叫教练。横滑下去，或脱板沿边走下去，都不丢人。</p>
   </div>
   <div class="clips">
-    <div class="clip" data-v="QXb9h8M2nys" data-s="367" data-e="416"><a href="https://www.youtube.com/watch?v=QXb9h8M2nys&amp;t=367s"><span class="play" aria-hidden="true"></span><span><strong>停不下来就一直转</strong><small>6:07 到 6:56，49 秒</small></span></a><p>最重要的保命动作。看他不换弯，一直转到朝上坡，自己停住。</p></div>
-    <div class="clip" data-v="WQbkZydXsMU" data-s="76" data-e="128"><a href="https://www.youtube.com/watch?v=WQbkZydXsMU&amp;t=76s"><span class="play" aria-hidden="true"></span><span><strong>摔倒后站起来</strong><small>1:16 到 2:08，52 秒</small></span></a><p>先把板子横在身体下坡侧，手撑雪，慢慢往板头方向走，再站直。你没有雪杖也能做。</p></div>
-    <div class="clip" data-v="WQbkZydXsMU" data-s="129" data-e="160"><a href="https://www.youtube.com/watch?v=WQbkZydXsMU&amp;t=129s"><span class="play" aria-hidden="true"></span><span><strong>还是起不来，就脱一只板</strong><small>2:09 到 2:40，31 秒</small></span></a><p>没有杖就用手按后面的固定器。</p></div>
+    <div class="clip" id="clip-15" data-v="QXb9h8M2nys" data-s="383" data-e="416"><a href="https://wei6cn.github.io/ski-course/#clip-15"><span class="play" aria-hidden="true"></span><span><strong>停不下来就一直转</strong><small>33 秒，自动循环</small></span></a><p>最重要的保命动作。看他不换弯，一直转到朝上坡，自己停住。</p></div>
+    <div class="clip" id="clip-16" data-v="WQbkZydXsMU" data-s="84" data-e="126"><a href="https://wei6cn.github.io/ski-course/#clip-16"><span class="play" aria-hidden="true"></span><span><strong>摔倒后站起来</strong><small>42 秒，自动循环</small></span></a><p>先把板子横在身体下坡侧，手撑雪，慢慢往板头方向走，再站直。你没有雪杖也能做。</p></div>
+    <div class="clip" id="clip-17" data-v="WQbkZydXsMU" data-s="129" data-e="160"><a href="https://wei6cn.github.io/ski-course/#clip-17"><span class="play" aria-hidden="true"></span><span><strong>还是起不来，就脱一只板</strong><small>31 秒，自动循环</small></span></a><p>没有杖就用手按后面的固定器。</p></div>
   </div>
   <p class="soft">停要停在边上，别停在窄处或别人看不见的地方。重新出发前，先看上方。前面的人有优先权，你负责避开他们。摔后膝盖或头不对劲，当天就停，去看医生。</p>
 </section>
@@ -309,10 +314,10 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     </figure>
     <p>找一小段稍陡、人少的地方，太平了反而滑不动。胸口微微朝坡下，重量在下面那只脚。上面那只板最爱往外撇成犁式，留意它。双手照样端在身前，下坡侧的肩膀和手略低。</p>
   <div class="clips">
-    <div class="clip" data-v="svdHhgdu0lY" data-s="28" data-e="66"><a href="https://www.youtube.com/watch?v=svdHhgdu0lY&amp;t=28s"><span class="play" aria-hidden="true"></span><span><strong>立刃停住，放平下滑</strong><small>0:28 到 1:06，38 秒</small></span></a><p>只看膝盖：往山上靠就停，往坡下松就滑。</p></div>
-    <div class="clip" data-v="svdHhgdu0lY" data-s="113" data-e="150"><a href="https://www.youtube.com/watch?v=svdHhgdu0lY&amp;t=113s"><span class="play" aria-hidden="true"></span><span><strong>重量放在下面那只脚</strong><small>1:53 到 2:30，37 秒</small></span></a><p>看她错误时往山里靠，改正时把下面的肩膀放低。</p></div>
-    <div class="clip" data-v="CLR0E_fGxgc" data-s="290" data-e="331"><a href="https://www.youtube.com/watch?v=CLR0E_fGxgc&amp;t=290s"><span class="play" aria-hidden="true"></span><span><strong>放、抓、放、抓</strong><small>4:50 到 5:31，41 秒</small></span></a><p>近看两块板：始终往同一个方向斜。</p></div>
-    <div class="clip" data-v="QXb9h8M2nys" data-s="449" data-e="521"><a href="https://www.youtube.com/watch?v=QXb9h8M2nys&amp;t=449s"><span class="play" aria-hidden="true"></span><span><strong>犁式转弯，末尾并板停</strong><small>7:29 到 8:41，72 秒</small></span></a><p>第 3 天的第二关。上面那条腿变轻了，板子才并过来。</p></div>
+    <div class="clip" id="clip-18" data-v="svdHhgdu0lY" data-s="28" data-e="66"><a href="https://wei6cn.github.io/ski-course/#clip-18"><span class="play" aria-hidden="true"></span><span><strong>立刃停住，放平下滑</strong><small>38 秒，自动循环</small></span></a><p>只看膝盖：往山上靠就停，往坡下松就滑。</p></div>
+    <div class="clip" id="clip-19" data-v="svdHhgdu0lY" data-s="113" data-e="150"><a href="https://wei6cn.github.io/ski-course/#clip-19"><span class="play" aria-hidden="true"></span><span><strong>重量放在下面那只脚</strong><small>37 秒，自动循环</small></span></a><p>看她错误时往山里靠，改正时把下面的肩膀放低。</p></div>
+    <div class="clip" id="clip-20" data-v="CLR0E_fGxgc" data-s="294" data-e="331"><a href="https://wei6cn.github.io/ski-course/#clip-20"><span class="play" aria-hidden="true"></span><span><strong>放、抓、放、抓</strong><small>37 秒，自动循环</small></span></a><p>近看两块板：始终往同一个方向斜。</p></div>
+    <div class="clip" id="clip-21" data-v="QXb9h8M2nys" data-s="452" data-e="486"><a href="https://wei6cn.github.io/ski-course/#clip-21"><span class="play" aria-hidden="true"></span><span><strong>犁式转弯，末尾并板停</strong><small>34 秒，自动循环</small></span></a><p>第 3 天的第二关。上面那条腿变轻了，板子才并过来。</p></div>
   </div>
     <ul class="checks">
       <li><label><input type="checkbox" id="d3a"><span><strong>放、抓、放、抓</strong><span>横滑两米，停住，连做 5 次。左右两边都要。</span></span></label></li>
@@ -324,8 +329,8 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     <h3>第 4 天：双脚一起转</h3>
     <p>先横着滑，不朝下。站高，双脚往上坡方向一转，弯膝，立刃，停。身体留在原来的方向，像端着两杯水。熟了以后，出发角度才一点点朝下。第 4 天常常最累，也最容易受伤，下午腿软就收工。</p>
   <div class="clips">
-    <div class="clip" data-v="0e7-mNDgIXw" data-s="21" data-e="58"><a href="https://www.youtube.com/watch?v=0e7-mNDgIXw&amp;t=21s"><span class="play" aria-hidden="true"></span><span><strong>横着滑，双脚一转，停</strong><small>0:21 到 0:58，37 秒</small></span></a><p>看顺序：站高，转脚，再压下去。身体和手一直没转。</p></div>
-    <div class="clip" data-v="0e7-mNDgIXw" data-s="60" data-e="88"><a href="https://www.youtube.com/watch?v=0e7-mNDgIXw&amp;t=60s"><span class="play" aria-hidden="true"></span><span><strong>换另一边，再快一点</strong><small>1:00 到 1:28，28 秒</small></span></a><p>速度稍快，雪会被刮起来。</p></div>
+    <div class="clip" id="clip-22" data-v="0e7-mNDgIXw" data-s="21" data-e="58"><a href="https://wei6cn.github.io/ski-course/#clip-22"><span class="play" aria-hidden="true"></span><span><strong>横着滑，双脚一转，停</strong><small>37 秒，自动循环</small></span></a><p>看顺序：站高，转脚，再压下去。身体和手一直没转。</p></div>
+    <div class="clip" id="clip-23" data-v="0e7-mNDgIXw" data-s="60" data-e="88"><a href="https://wei6cn.github.io/ski-course/#clip-23"><span class="play" aria-hidden="true"></span><span><strong>换另一边，再快一点</strong><small>28 秒，自动循环</small></span></a><p>速度稍快，雪会被刮起来。</p></div>
   </div>
     <ul class="checks">
       <li><label><input type="checkbox" id="d4a"><span><strong>横着滑，并板停</strong><span>好用的一边 5 次中 4 次，另一边 5 次中 2 次。</span></span></label></li>
@@ -568,18 +573,35 @@ function drawPit(){
 function anim(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!paused)cp=(cp+dt*rate/2.6)%2;pt+=dt;drawCoach();drawPit();requestAnimationFrame(anim)}
 if(still){const redraw=()=>{cp=(cp+.2)%2;drawCoach()};pt=1.6;drawCoach();drawPit();$('hold').textContent='下一步';$('hold').onclick=redraw}else{cp=.55;pt=1.2;requestAnimationFrame(anim)}
 
-/* ---------- clips: inline players when served from this computer, links elsewhere ---------- */
-if(location.protocol==='http:'||location.hostname.endsWith('.github.io')){ // anywhere that allows YouTube players; claude.ai does not
-  $('vhint').textContent='橙色条是真人示范，点一下就在原地播放，只播关键那几十秒，自动循环，可以慢放，默认静音。英文讲解，要看什么我都用中文写在下面。';
-  const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';document.head.append(api);
-  let playing=null;
-  document.querySelectorAll('.clip').forEach(c=>{const a=c.querySelector('a'),{v,s,e}=c.dataset;
-    a.addEventListener('click',ev=>{if(!(window.YT&&YT.Player))return;ev.preventDefault();
-      const box=document.createElement('div'),h=document.createElement('div'),bar=document.createElement('div');box.append(h);bar.className='seg';a.after(box,bar);a.querySelector('.play').remove();a.addEventListener('click',x=>x.preventDefault());a.removeAttribute('href');
-      const p=new YT.Player(h,{videoId:v,playerVars:{start:+s,rel:0,playsinline:1,autoplay:1,mute:1},events:{onReady:()=>{p.playVideo();setInterval(()=>{if(p.getPlayerState()===1&&(p.getCurrentTime()>=+e||p.getCurrentTime()<s-2))p.seekTo(+s,true)},200)},onStateChange:x=>{if(x.data===1){if(playing&&playing!==p)playing.pauseVideo();playing=p}}}});
-      [['开声音',b=>{const m=p.isMuted();m?p.unMute():p.mute();b.textContent=m?'静音':'开声音'}],['从头再看',()=>{p.seekTo(+s,true);p.playVideo()}],['半速',b=>{const slow=p.getPlaybackRate()===1;p.setPlaybackRate(slow?.5:1);b.textContent=slow?'原速':'半速'}]].forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>f(b);bar.append(b)});
-    },{once:true})});
-}else document.querySelectorAll('.clip a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+/* ---------- clips: each one plays only its own few seconds and loops ---------- */
+let ytLoad=null,current=null;
+function youtube(){return ytLoad||(ytLoad=new Promise((ok,bad)=>{window.onYouTubeIframeAPIReady=ok;const x=document.createElement('script');x.src='https://www.youtube.com/iframe_api';x.onerror=()=>{ytLoad=null;x.remove();bad()};document.head.append(x)}))}
+function openClip(c){
+  if(c.dataset.open)return;c.dataset.open='1';
+  const s=+c.dataset.s,e=+c.dataset.e,a=c.querySelector('a'),box=document.createElement('div');box.className='screen';
+  box.innerHTML='<div class="frame"><div class="slot"></div><p class="wait" role="status">正在加载…</p></div><div class="bar" aria-hidden="true"><i></i></div><div class="seg"><button type="button" class="main">播放</button><button type="button">慢放</button><button type="button">开声音</button></div>';
+  a.after(box);const wait=box.querySelector('.wait'),fill=box.querySelector('i'),[bPlay,bSlow,bSound]=box.querySelectorAll('button');
+  const fail=t=>{wait.textContent=t;wait.hidden=false;delete c.dataset.open;setTimeout(()=>{if(!c.dataset.open)box.remove()},3500)};
+  youtube().then(()=>{
+    const p=new YT.Player(box.querySelector('.slot'),{videoId:c.dataset.v,playerVars:{start:s,end:e+1,autoplay:1,mute:1,controls:0,disablekb:1,fs:0,rel:0,playsinline:1,iv_load_policy:3},events:{
+      onReady:()=>{p.mute();p.playVideo();setTimeout(()=>{wait.hidden=true},300);
+        setInterval(()=>{const t=p.getCurrentTime(),on=p.getPlayerState()===1;if(on&&(t>=e||t<s-1.5))p.seekTo(s,true);fill.style.width=Math.min(100,Math.max(0,(t-s)/(e-s)*100))+'%'},100)},
+      onApiChange:()=>{try{p.unloadModule('captions')}catch(x){}},
+      onError:()=>fail('这段暂时放不了，等一下再点。'),
+      onStateChange:x=>{if(x.data===0){p.seekTo(s,true);p.playVideo()}if(x.data===1){if(current&&current!==p)current.pauseVideo();current=p}bPlay.textContent=x.data===1||x.data===3?'暂停':'播放'}}});
+    bPlay.onclick=()=>p.getPlayerState()===1?p.pauseVideo():p.playVideo();
+    bSlow.onclick=()=>{const slow=p.getPlaybackRate()===1;p.setPlaybackRate(slow?.5:1);bSlow.textContent=slow?'原速':'慢放'};
+    bSound.onclick=()=>{const m=p.isMuted();m?p.unMute():p.mute();bSound.textContent=m?'静音':'开声音'};
+  },()=>fail('现在没有网络，片段放不了。有信号时再点。'));
+}
+if(/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='about:'||!/^https?:$/.test(location.protocol)){
+  // players are blocked here, so each clip opens at its own place on the public page
+  document.querySelectorAll('.clip a').forEach(a=>{a.target='_blank'});
+}else{
+  document.querySelectorAll('.clip').forEach(c=>c.querySelector('a').addEventListener('click',ev=>{ev.preventDefault();openClip(c)}));
+  if(document.querySelector('.clip'))youtube().catch(()=>{});
+  const go=()=>{const c=/^#clip-\d+$/.test(location.hash)&&document.querySelector(location.hash);if(c){openClip(c);setTimeout(()=>c.scrollIntoView({block:'center'}),400)}};go();addEventListener('hashchange',go);
+}
 
 /* ---------- saved ticks and nightly log (this browser only) ---------- */
 const store={get(k){try{return localStorage.getItem('ski-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('ski-'+k,v)}catch(e){}}};
@@ -588,7 +610,7 @@ const blank='第几天：\n今天的坡（绿 / 蓝 / 红，觉得陡吗）：\n
 $('log').value=store.get('log')??blank;
 $('log').addEventListener('input',e=>store.set('log',e.target.value));
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('log').value);$('msg').textContent='已复制，回到对话里粘贴。'}catch(e){$('log').select();$('msg').textContent='没能自动复制。文字已选中，请手动复制。'}});
-if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js');
+if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
