@@ -109,7 +109,7 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     <li><a href="#indoor"><b>12 分钟</b><span>室内练习，然后睡觉</span></a></li>
   </ol>
   <p class="soft">第 3 到第 5 天的内容，到前一晚再看。早看记不住。</p>
-  <p class="soft" id="vhint">有橙色按钮的是真人示范，点一下就播放，只放关键那一段，播完自动从头再来。不用看时间。要看什么，写在每段下面。</p>
+  <p class="soft" id="vhint">有橙色按钮的是真人示范，点一下就播放，只放关键那一段，播完自动从头再来。不用看时间。YouTube 偶尔会先放广告，点画面里的 Skip，或者等它放完，就会接到这一段。要看什么，写在每段下面。</p>
   <p class="soft">按双板写的。如果你学的是单板，告诉我，整套要换。</p>
 </header>
 
@@ -587,10 +587,11 @@ function openClip(c){
       onReady:()=>{p.mute();p.playVideo();setTimeout(()=>{wait.hidden=true},300);
         setInterval(()=>{const t=p.getCurrentTime(),on=p.getPlayerState()===1;if(on&&(t>=e||t<s-1.5))p.seekTo(s,true);fill.style.width=Math.min(100,Math.max(0,(t-s)/(e-s)*100))+'%'},100)},
       onApiChange:()=>{try{p.unloadModule('captions')}catch(x){}},
+      onPlaybackRateChange:x=>{bSlow.textContent=x.data===1?'慢放':'原速'},
       onError:()=>fail('这段暂时放不了，等一下再点。'),
       onStateChange:x=>{if(x.data===0){p.seekTo(s,true);p.playVideo()}if(x.data===1){if(current&&current!==p)current.pauseVideo();current=p}bPlay.textContent=x.data===1||x.data===3?'暂停':'播放'}}});
     bPlay.onclick=()=>p.getPlayerState()===1?p.pauseVideo():p.playVideo();
-    bSlow.onclick=()=>{const slow=p.getPlaybackRate()===1;p.setPlaybackRate(slow?.5:1);bSlow.textContent=slow?'原速':'慢放'};
+    bSlow.onclick=()=>{const slow=p.getPlaybackRate()===1;p.setPlaybackRate(slow?.5:1)};
     bSound.onclick=()=>{const m=p.isMuted();m?p.unMute():p.mute();bSound.textContent=m?'静音':'开声音'};
   },()=>fail('现在没有网络，片段放不了。有信号时再点。'));
 }
