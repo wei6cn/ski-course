@@ -730,8 +730,8 @@ function youtube(){return ytLoad||(ytLoad=new Promise((ok,bad)=>{window.onYouTub
 function openClip(c){
   if(c.dataset.open)return;c.dataset.open='1';
   const s=+c.dataset.s,e=+c.dataset.e,a=c.querySelector('a'),el=document.createElement('div');el.className='screen';
-  el.innerHTML='<div class="frame"><div class="slot"></div><p class="wait" role="status">正在加载…</p></div><div class="bar" aria-hidden="true"><i></i></div><div class="seg"><button type="button" class="main">播放</button><button type="button">慢放</button><button type="button">开声音</button><button type="button" class="shut">关闭</button></div>';
-  a.after(el);const wait=el.querySelector('.wait'),fill=el.querySelector('i'),[bPlay,bSlow,bSound,bShut]=el.querySelectorAll('button');
+  el.innerHTML='<div class="frame"><div class="slot"></div><p class="wait" role="status">正在加载…</p></div><div class="bar" aria-hidden="true"><i></i></div><div class="seg"><button type="button" class="main">播放</button><button type="button">慢放</button><button type="button" class="shut">关闭</button></div>';
+  a.after(el);const wait=el.querySelector('.wait'),fill=el.querySelector('i'),[bPlay,bSlow,bShut]=el.querySelectorAll('button');
   const fail=t=>{wait.textContent=t;wait.hidden=false;delete c.dataset.open;setTimeout(()=>{if(!c.dataset.open)el.remove()},3500)};
   youtube().then(()=>{
     const p=new YT.Player(el.querySelector('.slot'),{videoId:c.dataset.v,playerVars:{start:s,end:e+1,autoplay:1,mute:1,controls:0,disablekb:1,fs:0,rel:0,playsinline:1,iv_load_policy:3},events:{
@@ -744,7 +744,6 @@ function openClip(c){
     bShut.onclick=()=>{p.pauseVideo();shut=true;fit()};
     bPlay.onclick=()=>{if(p.getPlayerState()===1)p.pauseVideo();else p.playVideo()};
     bSlow.onclick=()=>{const slow=p.getPlaybackRate()===1;p.setPlaybackRate(slow?.5:1)};
-    bSound.onclick=()=>{const m=p.isMuted();m?p.unMute():p.mute();bSound.textContent=m?'静音':'开声音'};
   },()=>fail('现在没有网络，片段放不了。有信号时再点。'));
 }
 if(/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='about:'||!/^https?:$/.test(location.protocol)){
