@@ -78,6 +78,7 @@ th{color:var(--soft);font-weight:500}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--pole)}
 .clip[data-open] .play{display:none}
 .shut{display:none}
+.frame{position:relative}.tip{position:absolute;left:0;right:0;bottom:0;margin:0;padding:8px;text-align:center;background:rgba(0,0,0,.75);color:#fff;pointer-events:none}.tip[hidden]{display:none}
 /* phone turned sideways: the playing clip fills the screen, buttons sit beside it so nothing covers the skier */
 html.wide{overflow:hidden;background:#000}html.wide body{background:#000}
 .screen.full{position:fixed;inset:0;z-index:50;background:#000;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) 5px;gap:4px 10px}
@@ -730,17 +731,20 @@ function youtube(){return ytLoad||(ytLoad=new Promise((ok,bad)=>{window.onYouTub
 function openClip(c){
   if(c.dataset.open)return;c.dataset.open='1';
   const s=+c.dataset.s,e=+c.dataset.e,a=c.querySelector('a'),el=document.createElement('div');el.className='screen';
-  el.innerHTML='<div class="frame"><div class="slot"></div><p class="wait" role="status">正在加载…</p></div><div class="bar" aria-hidden="true"><i></i></div><div class="seg"><button type="button" class="main">播放</button><button type="button">慢放</button><button type="button" class="shut">关闭</button></div>';
-  a.after(el);const wait=el.querySelector('.wait'),fill=el.querySelector('i'),[bPlay,bSlow,bShut]=el.querySelectorAll('button');
+  el.innerHTML='<div class="frame"><div class="slot"></div><p class="wait" role="status">正在加载…</p><p class="tip" role="status" hidden>点一下画面，开始播放</p></div><div class="bar" aria-hidden="true"><i></i></div><div class="seg"><button type="button" class="main">播放</button><button type="button">慢放</button><button type="button" class="shut">关闭</button></div>';
+  a.after(el);const wait=el.querySelector('.wait'),fill=el.querySelector('i'),tip=el.querySelector('.tip'),[bPlay,bSlow,bShut]=el.querySelectorAll('button');
   const fail=t=>{wait.textContent=t;wait.hidden=false;delete c.dataset.open;setTimeout(()=>{if(!c.dataset.open)el.remove()},3500)};
+  let played=false;
   youtube().then(()=>{
-    const p=new YT.Player(el.querySelector('.slot'),{videoId:c.dataset.v,playerVars:{start:s,end:e+1,autoplay:1,mute:1,controls:0,disablekb:1,fs:0,rel:0,playsinline:1,iv_load_policy:3},events:{
-      onReady:()=>{p.mute();p.playVideo();setTimeout(()=>{wait.hidden=true},300);
+    const p=new YT.Player(el.querySelector('.slot'),{videoId:c.dataset.v,playerVars:{start:s,end:e+1,autoplay:1,controls:0,disablekb:1,fs:0,rel:0,playsinline:1,iv_load_policy:3},events:{
+      onReady:()=>{p.unMute();p.setVolume(100);p.playVideo();setTimeout(()=>{wait.hidden=true},300);
+        // iPhone may refuse to start a clip with sound; one tap on the picture itself is then enough
+        setTimeout(()=>{if(!played&&p.getPlayerState()!==3)tip.hidden=false},2500);
         setInterval(()=>{const t=p.getCurrentTime(),on=p.getPlayerState()===1;if(on&&(t>=e||t<s-1.5))p.seekTo(s,true);fill.style.width=Math.min(100,Math.max(0,(t-s)/(e-s)*100))+'%'},100)},
       onApiChange:()=>{try{p.unloadModule('captions')}catch(x){}},
       onPlaybackRateChange:x=>{bSlow.textContent=x.data===1?'慢放':'原速'},
       onError:()=>fail('这段暂时放不了，等一下再点。'),
-      onStateChange:x=>{if(x.data===0){p.seekTo(s,true);p.playVideo()}if(x.data===1){if(current&&current!==p)current.pauseVideo();current=p;if(box!==el){box=el;shut=false;fit()}}bPlay.textContent=x.data===1||x.data===3?'暂停':'播放'}}});
+      onStateChange:x=>{if(x.data===0){p.seekTo(s,true);p.playVideo()}if(x.data===1){played=true;tip.hidden=true;if(p.isMuted())p.unMute();if(current&&current!==p)current.pauseVideo();current=p;if(box!==el){box=el;shut=false;fit()}}bPlay.textContent=x.data===1||x.data===3?'暂停':'播放'}}});
     // scrolled out of sight: pause. The short wait lets a turn of the phone settle first.
     let away=false,timer;const hide=()=>{if(away&&!el.classList.contains('full')&&p.pauseVideo)p.pauseVideo()};
     new IntersectionObserver(x=>{away=!x[x.length-1].isIntersecting;clearTimeout(timer);if(away)timer=setTimeout(hide,400)}).observe(el.querySelector('.frame'));
