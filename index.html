@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>滑雪补课</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: one phone-width column, read top to bottom; the three cues first, then why, how, tomorrow, the route to day 5 */
+:root{
+  --snow:#f2f6fb; --sheet:#ffffff; --ink:#13253d; --soft:#51657f; --line:#cfdbe8;
+  --piste:#1660c4; --pole:#e2500f; --good:#1b7f4d; --tint:#e2edfa;
+  --body:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --snow:#0d1826; --sheet:#152437; --ink:#e8f0f9; --soft:#9fb3ca; --line:#2b3f57;
+  --piste:#6cabff; --pole:#ff8a4d; --good:#5ecb93; --tint:#1a3352; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --snow:#0d1826; --sheet:#152437; --ink:#e8f0f9; --soft:#9fb3ca; --line:#2b3f57;
+  --piste:#6cabff; --pole:#ff8a4d; --good:#5ecb93; --tint:#1a3352; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--snow);color:var(--ink);font:400 17px/1.75 var(--body)}
+main{max-width:700px;margin:0 auto;padding:28px 18px 72px;display:flex;flex-direction:column;gap:52px}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+h1{font-size:40px;font-weight:900;line-height:1.15}
+h2{font-size:26px;font-weight:900;line-height:1.35;text-wrap:balance}
+h3{font-size:18px;font-weight:700;line-height:1.5}
+section,header{display:flex;flex-direction:column;gap:16px}
+.soft{color:var(--soft);font-size:15px;line-height:1.65}
+a{color:var(--piste);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--pole);outline-offset:2px}
+.cues{list-style:none;padding:0;background:var(--piste);color:var(--snow);border-radius:14px;overflow:hidden}
+.cues li{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:14px 18px}
+.cues li+li{border-top:1px solid color-mix(in srgb,var(--snow) 30%,transparent)}
+.cues b{font-size:44px;font-weight:900;line-height:1;text-align:center}
+.cues strong{display:block;font-size:18px;line-height:1.45}
+.cues span{font-size:15px;line-height:1.55;display:block}
+figure{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+figcaption{font-size:15px;line-height:1.65;color:var(--soft)}
+canvas,svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--body);fill:var(--ink)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+button{font:700 15px/1.3 var(--body);color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);border-radius:9px;padding:11px 14px;cursor:pointer}
+button[aria-pressed="true"],button.main{background:var(--piste);border-color:var(--piste);color:var(--snow)}
+.lanes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:14px;line-height:1.45}
+.lanes b{display:block;font-size:15px}
+.lanes output{display:block;font-weight:700;font-variant-numeric:tabular-nums}
+.steps{padding-left:1.5em;display:flex;flex-direction:column;gap:10px}
+.steps li::marker{font-weight:900;color:var(--piste)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.checks{list-style:none;padding:0;border-top:1px solid var(--line)}
+.checks label{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks input{width:22px;height:22px;margin:4px 0 0;accent-color:var(--good)}
+.checks strong{display:block}
+.checks span span{color:var(--soft);font-size:15px;line-height:1.6;display:block}
+.stop{border-left:5px solid var(--pole);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:10px}
+.day{border-top:3px solid var(--piste);padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;min-width:330px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:500}
+.say{background:var(--tint);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.vids{list-style:none;padding:0;display:flex;flex-direction:column;gap:14px}
+.clips{display:flex;flex-direction:column;gap:12px}
+.clip{background:var(--sheet);border:1px solid var(--line);border-left:5px solid var(--pole);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.clip a,.clip .go{display:flex;gap:12px;align-items:center;color:var(--ink);text-decoration:none;background:none;border:0;padding:0;text-align:left;font:inherit;width:100%}
+.clip strong{display:block;line-height:1.45}.clip small{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.play{flex:none;width:44px;height:44px;border-radius:50%;background:var(--pole);display:grid;place-items:center}
+.play::after{content:"";border-left:14px solid var(--snow);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.clip p{font-size:15px;line-height:1.65}
+.clip iframe{width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:8px;display:block}
+.plan{list-style:none;padding:0;border-top:1px solid var(--line)}
+.plan a{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.plan b{color:var(--piste);font-variant-numeric:tabular-nums}
+textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);border-radius:10px;padding:12px}
+@media(max-width:430px){h1{font-size:34px}h2{font-size:23px}.two{gap:10px}}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>滑雪补课</h1>
+  <p>第 2 到第 5 天。你现在平坡能刹住，坡一陡就吃力。缺的多半是一件事：<strong>把每个弯转完</strong>。今晚看懂，明天在缓坡上先练会，再上陡的。</p>
+  <ol class="cues" aria-label="明天只记三个字">
+    <li><b>压</b><div><strong>小腿压住靴舌</strong><span>害怕时人会往后坐，板头就不听话了。没有雪杖也一样，双手放身前，自己能看见手套。</span></div></li>
+    <li><b>踩</b><div><strong>踩住外侧脚</strong><span>往左转踩右脚，往右转踩左脚。</span></div></li>
+    <li><b>横</b><div><strong>转到板子横过来，再转下一个</strong><span>速度还快，就继续转，让板头微微朝上坡，会自己停下。</span></div></li>
+  </ol>
+  <h3>缆车上，1 分钟</h3>
+  <ol class="plan">
+    <li><a href="#coachfig"><b>先看</b><span>跟练动画两轮，心里跟着念“放、踩、横”</span></a></li>
+    <li><a href="#panic"><b>再看</b><span>越来越快时怎么停</span></a></li>
+    <li><a href="#fix"><b>刚滑完</b><span>哪里不对，挑一条，下一趟只改它</span></a></li>
+  </ol>
+  <h3>今晚按这个顺序，约半小时</h3>
+  <ol class="plan">
+    <li><a href="#why"><b>4 分钟</b><span>看懂为什么会越滑越快</span></a></li>
+    <li><a href="#turns"><b>7 分钟</b><span>一个弯怎么转，站起来跟动画做</span></a></li>
+    <li><a href="#body"><b>5 分钟</b><span>站姿、上半身和手</span></a></li>
+    <li><a href="#walking"><b>4 分钟</b><span>没有雪杖，走平地和过小坑</span></a></li>
+    <li><a href="#indoor"><b>12 分钟</b><span>室内练习，然后睡觉</span></a></li>
+  </ol>
+  <p class="soft">第 3 到第 5 天的内容，到前一晚再看。早看记不住。</p>
+  <p class="soft" id="vhint">橙色条是真人示范，点开会从关键那一秒开始，看到写着的时间就停。英文讲解，要看什么我都用中文写在下面。</p>
+  <p class="soft">按双板写的。如果你学的是单板，告诉我，整套要换。</p>
+</header>
+
+<section id="why">
+  <h2>为什么平坡刹得住，陡一点就刹不住</h2>
+  <p>同样宽的犁式，刹车力就那么大。坡陡了，往下拉你的力变大，超过刹车力，你就越滑越快。这时把腿撑得更开，只会更累。真正管用的是<strong>改变路线</strong>：板子横着的时候，坡几乎拉不动你。</p>
+  <figure>
+    <div class="seg" role="group" aria-label="选择坡度">
+      <button type="button" data-a="6" aria-pressed="false">第 1 天的缓坡</button>
+      <button type="button" data-a="12" aria-pressed="true">稍陡</button>
+      <button type="button" data-a="17" aria-pressed="false">再陡一级</button>
+    </div>
+    <canvas id="sim" width="660" height="820" role="img" aria-label="三种下坡方式的对比动画：宽犁式直冲、急着换弯、把弯转完。坡变陡后，只有把弯转完的人速度稳定。"></canvas>
+    <div class="lanes">
+      <div><b>宽犁式直冲</b><output id="o0"></output></div>
+      <div><b>急着换弯</b><output id="o1"></output></div>
+      <div><b>把弯转完</b><output id="o2"></output></div>
+    </div>
+    <figcaption>从上往下看雪道，下方是坡底。线越橙，速度越快。换到“稍陡”再看左边那位。这是示意模拟，速度数字只用来互相比较。</figcaption>
+  </figure>
+  <div class="clips">
+    <div class="clip" data-v="hrUbJxSQiRc" data-s="29" data-e="50"><a href="https://www.youtube.com/watch?v=hrUbJxSQiRc&amp;t=29s"><span class="play" aria-hidden="true"></span><span><strong>圆弯和 Z 字弯</strong><small>0:29 到 0:50，21 秒</small></span></a><p>她在雪上画了两种路线。看 Z 字为什么越来越快。</p></div>
+    <div class="clip" data-v="hrUbJxSQiRc" data-s="297" data-e="335"><a href="https://www.youtube.com/watch?v=hrUbJxSQiRc&amp;t=297s"><span class="play" aria-hidden="true"></span><span><strong>同一个人，先错后对</strong><small>4:57 到 5:35，38 秒</small></span></a><p>前半段往山里靠、往后坐，马上变成 Z 字，控制不住。后半段外手往下伸，弯立刻变圆。这就是你明天要的变化。</p></div>
+  </div>
+</section>
+
+<section id="turns">
+  <h2>一个弯，拆开看</h2>
+  <p>以左转为例。橙色是你正踩着的那只板。第 1 步还踩着左脚，那是上个弯留下的。一开始左转就换到右脚，踩到底。</p>
+  <figure>
+    <svg id="turn" viewBox="0 0 340 400" role="img" aria-label="一个左转弯的五个位置，从横着滑，到板头朝下，再到板子重新横过来"></svg>
+    <ol class="steps">
+      <li><strong>横着滑，看好下一个弯。</strong>速度舒服了才开始。</li>
+      <li><strong>人站高一点，让板头慢慢朝下。</strong>用脚尖和腿去指方向，肩膀别甩。</li>
+      <li><strong>板头朝下的一两秒最快，这是正常的。</strong>害怕和后坐都发生在这里。小腿压住靴舌，继续转。</li>
+      <li><strong>右脚踩实，像慢慢踩自行车踏板。</strong>左脚变轻。</li>
+      <li><strong>一直转到板子横过来，速度就掉了。</strong>还快？再多转一点，板头朝上坡，停。</li>
+    </ol>
+  </figure>
+  <p>节奏念出来：“<strong>放、踩、踩、踩、横</strong>”。多数人在第 4 步就急着换弯，所以一个比一个快。</p>
+  <div class="clips">
+    <div class="clip" data-v="P8IydC8kxCk" data-s="74" data-e="94"><a href="https://www.youtube.com/watch?v=P8IydC8kxCk&amp;t=74s"><span class="play" aria-hidden="true"></span><span><strong>左转一个弯，转到停</strong><small>1:14 到 1:34，20 秒</small></span></a><p>看脚尖：一直往左指，直到板子完全横过来。他没有把犁式撑大，人自己停了。</p></div>
+    <div class="clip" data-v="P8IydC8kxCk" data-s="104" data-e="117"><a href="https://www.youtube.com/watch?v=P8IydC8kxCk&amp;t=104s"><span class="play" aria-hidden="true"></span><span><strong>右转一个弯，转到停</strong><small>1:44 到 1:57，13 秒</small></span></a><p>同一个动作换边。明天的第二关就是这个。</p></div>
+    <div class="clip" data-v="QXb9h8M2nys" data-s="196" data-e="252"><a href="https://www.youtube.com/watch?v=QXb9h8M2nys&amp;t=196s"><span class="play" aria-hidden="true"></span><span><strong>像踩自行车一样换脚</strong><small>3:16 到 4:12，56 秒</small></span></a><p>看他的重量从一只脚慢慢压到另一只脚，犁式的形状一直没变。</p></div>
+  </div>
+  <h3>跟练：站起来，跟它一起做</h3>
+  <p>这是从你背后看的视角，它的左就是你的左。脚下的橙色越长，那只脚踩得越重。先看两轮，再跟着做 10 个弯。</p>
+  <figure id="coachfig">
+    <canvas id="coach" width="660" height="700" role="img" aria-label="跟练动画：从背后看一个人连续左转和右转，显示两只脚的压力、双手高度和口令"></canvas>
+    <div class="seg" role="group" aria-label="跟练速度"><button type="button" data-r="0.55" aria-pressed="true">慢</button><button type="button" data-r="1" aria-pressed="false">实际节奏</button><button type="button" id="hold">暂停</button></div>
+  </figure>
+</section>
+
+<section id="body">
+  <h2>后坐：最常见，也最要命</h2>
+  <figure>
+    <div class="two">
+      <svg id="bad" viewBox="0 0 170 190" role="img" aria-label="错误姿势：臀部在脚后面，重量压在板尾"></svg>
+      <svg id="ok" viewBox="0 0 170 190" role="img" aria-label="正确姿势：小腿前压，重量在脚中间"></svg>
+    </div>
+    <figcaption>虚线是重心落点。后坐时重量在板尾，板头发飘，想转也转不动。正确时重心在脚掌正上方，身体跟坡面垂直，所以站在坡上会觉得“比平时更往下坡倾”。这个感觉是对的。</figcaption>
+  </figure>
+  <p><strong>自查：</strong>大腿前侧烧得厉害，多半在后坐。滑行中轻轻弹两下膝盖，弹不起来，也是后坐。</p>
+  <p><strong>别只弯腰。</strong>要弯的是脚踝和膝盖，上身保持自然。</p>
+  <div class="clips">
+    <div class="clip" data-v="xwRRbIcY5mY" data-s="15" data-e="42"><a href="https://www.youtube.com/watch?v=xwRRbIcY5mY&amp;t=15s"><span class="play" aria-hidden="true"></span><span><strong>后坐长什么样</strong><small>0:15 到 0:42，27 秒</small></span></a><p>先认出错误的样子。对照一下，你害怕时是不是这样。</p></div>
+    <div class="clip" data-v="xwRRbIcY5mY" data-s="63" data-e="106"><a href="https://www.youtube.com/watch?v=xwRRbIcY5mY&amp;t=63s"><span class="play" aria-hidden="true"></span><span><strong>怎么改：弯脚踝，压靴舌</strong><small>1:03 到 1:46，43 秒</small></span></a><p>只看他的脚踝和小腿。小腿和背大致平行。</p></div>
+  </div>
+</section>
+
+<section id="upper">
+  <h2>上半身和手，一处一处来</h2>
+  <p>上半身的任务只有一个：让重量稳稳落在外侧脚。转弯是腿的活。</p>
+  <h3>手：像端着托盘</h3>
+  <figure>
+    <div class="two"><svg id="hb" viewBox="0 0 170 190" role="img" aria-label="错误：手垂在身后，人被带着往后坐"></svg><svg id="hg" viewBox="0 0 170 190" role="img" aria-label="正确：双手在身前，腰和肋骨之间的高度"></svg></div>
+    <figcaption>手肘离开身体一拳，双手比肩略宽，高度在腰和肋骨之间，掌心相对。眼睛看前方时，余光里要有两只手套。没有雪杖时，手最容易垂到身后，人就跟着后坐。</figcaption>
+  </figure>
+  <div class="clips">
+    <div class="clip" data-v="xwRRbIcY5mY" data-s="126" data-e="148"><a href="https://www.youtube.com/watch?v=xwRRbIcY5mY&amp;t=126s"><span class="play" aria-hidden="true"></span><span><strong>双手的位置</strong><small>2:06 到 2:28，22 秒</small></span></a><p>看他把手从身侧移到身前，重心马上往前来。</p></div>
+  </div>
+  <h3>外侧的手往下，内侧的手别掉到身后</h3>
+  <figure>
+    <div class="two"><svg id="lb" viewBox="0 0 170 190" role="img" aria-label="错误：左转时身体往左倒，重量落在左脚"></svg><svg id="lg" viewBox="0 0 170 190" role="img" aria-label="正确：左转时右手和右肩略低，重量落在右脚"></svg></div>
+    <figcaption>从背后看左转。人会本能地往弯里倒，重量就跑到里面那只脚，刹车没了。正确是右肩、右手略低，像右手要去摸右膝外侧，右侧腰有一点挤压感。右转全部反过来。</figcaption>
+  </figure>
+  <div class="clips">
+    <div class="clip" data-v="xwRRbIcY5mY" data-s="168" data-e="212"><a href="https://www.youtube.com/watch?v=xwRRbIcY5mY&amp;t=168s"><span class="play" aria-hidden="true"></span><span><strong>往弯里倒，和压住外侧</strong><small>2:48 到 3:32，44 秒</small></span></a><p>前面是错的，后面是对的。看外侧那只手慢慢放低。</p></div>
+    <div class="clip" data-v="P8IydC8kxCk" data-s="166" data-e="214"><a href="https://www.youtube.com/watch?v=P8IydC8kxCk&amp;t=166s"><span class="play" aria-hidden="true"></span><span><strong>肩膀移到外侧脚上方</strong><small>2:46 到 3:34，48 秒</small></span></a><p>他右转时左肩往左脚靠，左转时右肩往右脚靠，速度就稳住了。</p></div>
+  </div>
+  <h3>胸口和肩膀：腿先转，肩后到</h3>
+  <figure>
+    <div class="two"><svg id="cb" viewBox="0 0 170 170" role="img" aria-label="错误：肩膀先甩过去，板子还没转"></svg><svg id="cg" viewBox="0 0 170 170" role="img" aria-label="正确：板子先转，胸口留在偏坡下的方向"></svg></div>
+    <figcaption>从上往下看，坡底在下方，蓝色箭头是胸口的方向。用肩膀甩弯，板子会突然打滑，下一个弯就来不及。让脚尖先走，胸口始终比板子更朝坡下一点。</figcaption>
+  </figure>
+  <div class="clips">
+    <div class="clip" data-v="CLR0E_fGxgc" data-s="376" data-e="418"><a href="https://www.youtube.com/watch?v=CLR0E_fGxgc&amp;t=376s"><span class="play" aria-hidden="true"></span><span><strong>用脚指方向，别用上身带</strong><small>6:16 到 6:58，42 秒</small></span></a><p>看他先演示肩膀带头的错法，再演示脚先转。</p></div>
+  </div>
+  <h3>眼睛和呼吸</h3>
+  <p>眼睛看下一个弯的位置，大约前面两三个弯远。低头看板尖，背会弓，重心会往后跑。每个弯踩下去时呼气，憋气会让腿变硬。</p>
+  <h3>没有雪杖，正好练这三样</h3>
+  <ol class="steps">
+    <li><strong>端托盘：</strong>整趟假装端着一盘水，不能洒。治手乱甩和肩膀带头。</li>
+    <li><strong>外手按外膝：</strong>左转时右手按在右膝外侧，右转时左手按左膝。治往弯里倒，最快见效。</li>
+    <li><strong>飞机翅膀：</strong>两臂平伸，转弯时外侧的翅膀低一点。治肩膀太僵。</li>
+  </ol>
+  <p class="soft">都在缓坡上做，每样一趟。明天只挑“外手按外膝”也够了。</p>
+</section>
+
+<section id="walking">
+  <h2>没有雪杖，平地怎么走，小坑怎么过</h2>
+  <p>初学班先不发杖很常见，好处是逼你用脚控制板子。平地走不动，多半是把滑雪板当鞋子走：脚抬起来，往后一蹬，板子就打滑。记住两句：<strong>平地是滑着走，上坡要靠板边咬住雪</strong>。</p>
+  <figure>
+    <svg id="walk" viewBox="0 0 340 230" role="img" aria-label="从上往下看三种走法：平地拖着滑，外八字上坡，横着一步步上坡"></svg>
+    <ol class="steps">
+      <li><strong>平地：拖着滑。</strong>板子不离雪，小腿压靴舌，两脚轮流往前推，步子小。往前推左脚时，右脚内侧踩住雪，别让它往后溜。</li>
+      <li><strong>小上坡：外八字。</strong>板头分开，板尾靠近但别踩到。两脚往内侧立，用板子内边咬住雪，小步往上走。打滑就把八字开大，膝盖再往里压。</li>
+      <li><strong>坑边太陡：横着上。</strong>板子跟坡完全横过来，两只板的上坡边都咬住雪。上面的脚迈一小步，踩稳，下面的脚跟上。最慢，也最稳。</li>
+    </ol>
+  </figure>
+  <div class="clips">
+    <div class="clip" data-v="1rKZI1F05ik" data-s="188" data-e="201"><a href="https://www.youtube.com/watch?v=1rKZI1F05ik&amp;t=188s"><span class="play" aria-hidden="true"></span><span><strong>平地拖着滑</strong><small>3:08 到 3:21，13 秒</small></span></a><p>他手里有杖，你忽略杖，只看脚：板子一直贴着雪往前推。</p></div>
+    <div class="clip" data-v="1rKZI1F05ik" data-s="220" data-e="247"><a href="https://www.youtube.com/watch?v=1rKZI1F05ik&amp;t=220s"><span class="play" aria-hidden="true"></span><span><strong>横着上坡</strong><small>3:40 到 4:07，27 秒</small></span></a><p>看膝盖往山上靠，板边咬住雪，所以不会滑下去。</p></div>
+    <div class="clip" data-v="1rKZI1F05ik" data-s="257" data-e="281"><a href="https://www.youtube.com/watch?v=1rKZI1F05ik&amp;t=257s"><span class="play" aria-hidden="true"></span><span><strong>外八字上坡</strong><small>4:17 到 4:41，24 秒</small></span></a><p>板头分开，膝盖往里压，像鸭子走路。</p></div>
+  </div>
+  <h3>过小坑：同一个坑，两种结果</h3>
+  <figure>
+    <canvas id="pit" width="660" height="330" role="img" aria-label="过小坑动画：放松膝盖保持速度能冲过去；进坑前刹车会卡在坑里往回溜，这时要马上把板子横过来"></canvas>
+    <figcaption id="pitcap">先看冲过去的，再看卡住的怎么自救。</figcaption>
+  </figure>
+  <p><strong>过小坑：</strong>进坑前别刹车，两板平行，膝盖放软，小腿压住，借着速度冲上对面。前面有人就等他走远再进。冲不上去、快停的那一刻，马上把板子横过来，不然会倒滑。然后横着一步步上去。</p>
+  <p><strong>开始往后溜：</strong>别往后坐。板头往外分成大外八，膝盖往里压。</p>
+  <p class="soft">腿累了别逞强，脱板走几步完全可以。排队时也可以请教练或同学拉一把。</p>
+</section>
+
+<section id="indoor">
+  <h2>今晚，房间里练 12 分钟</h2>
+  <ol class="steps">
+    <li><strong>压靴舌，3 分钟。</strong>雪靴在身边就穿上扣好，没有就穿袜子。脚踝往前弯，小腿顶住前面，停 3 秒，做 15 次。再故意后坐一次，记住两种感觉的差别。</li>
+    <li><strong>踩外脚，3 分钟。</strong>双脚摆成内八。重量移到右脚，左脚跟能轻轻抬起，停 3 秒，心里念“左转”。换边念“右转”。各 10 次，直到不用想。</li>
+    <li><strong>腿转，肩不转，3 分钟。</strong>扶着桌子，穿袜子站在光滑地面上，胸口对着墙，两脚一起往左转，再往右转。平行刹车靠的就是这个动作。</li>
+    <li><strong>跟着<a href="#turns">跟练动画</a>滑，3 分钟。</strong>双手端好，念“放、踩、踩、踩、横”，跟着换脚，外手同时往下。最后闭眼再做 6 个弯。每个弯都想到板子横过来、慢下来，再开始下一个。</li>
+  </ol>
+</section>
+
+<section id="day2">
+  <h2>明天，第 2 天：先过三关，再上陡坡</h2>
+  <p>先热身，再在缓坡上过后面三关。都过了，加难度就不怕。没过，就跟教练要求多练一趟，这比硬上学得快。</p>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="d2w"><span><strong>热身：平地拖着滑 20 步，横着上坡 10 步</strong><span>左右两边都做。横着上坡，练的就是第 3 天横滑要用的板边。</span></span></label></li>
+    <li><label><input type="checkbox" id="d2a"><span><strong>指哪停哪</strong><span>选一个点，用犁式停在那里。3 次中 3 次。</span></span></label></li>
+    <li><label><input type="checkbox" id="d2b"><span><strong>用转弯停下来（最重要）</strong><span>只转一个弯，一直转到板头微微朝上坡，自己停住。左右各 3 次，腿不要越撑越宽。</span></span></label></li>
+    <li><label><input type="checkbox" id="d2c"><span><strong>连续 6 个弯，速度不变</strong><span>第 6 个弯跟第 1 个一样慢，才算过。</span></span></label></li>
+  </ul>
+  <h3>到了更陡的坡</h3>
+  <ol class="steps">
+    <li><strong>第一趟：转一个，停一次。</strong>不连弯。整条坡被你切成一小段一小段，每段你都已经会了。</li>
+    <li><strong>第二趟：连两个弯，停一次。</strong>然后三个。</li>
+    <li><strong>眼睛看下一个弯的位置，</strong>别看坡底，也别看板尖。</li>
+    <li><strong>每趟只练一个字。</strong>这趟只管“压”，下趟只管“踩”。三个一起想，一个也做不好。</li>
+  </ol>
+</section>
+
+<section id="panic">
+  <h2>越来越快、慌了，怎么办</h2>
+  <div class="stop">
+    <p><strong>只做一件事：接着转，转到板头朝上坡。</strong>不要换弯，不要直着往下硬刹，不要往后坐。</p>
+    <p><strong>实在停不住：</strong>往侧后方、靠山的一边坐倒，手收在身前，别用手去撑。</p>
+    <p><strong>站起来：</strong>先把板子放到身体的下坡侧，横着，再起身。起不来就脱掉一只板。</p>
+    <p><strong>坡真的太陡：</strong>停在雪道边上，叫教练。横滑下去，或脱板沿边走下去，都不丢人。</p>
+  </div>
+  <div class="clips">
+    <div class="clip" data-v="QXb9h8M2nys" data-s="367" data-e="416"><a href="https://www.youtube.com/watch?v=QXb9h8M2nys&amp;t=367s"><span class="play" aria-hidden="true"></span><span><strong>停不下来就一直转</strong><small>6:07 到 6:56，49 秒</small></span></a><p>最重要的保命动作。看他不换弯，一直转到朝上坡，自己停住。</p></div>
+    <div class="clip" data-v="WQbkZydXsMU" data-s="76" data-e="128"><a href="https://www.youtube.com/watch?v=WQbkZydXsMU&amp;t=76s"><span class="play" aria-hidden="true"></span><span><strong>摔倒后站起来</strong><small>1:16 到 2:08，52 秒</small></span></a><p>先把板子横在身体下坡侧，手撑雪，慢慢往板头方向走，再站直。你没有雪杖也能做。</p></div>
+    <div class="clip" data-v="WQbkZydXsMU" data-s="129" data-e="160"><a href="https://www.youtube.com/watch?v=WQbkZydXsMU&amp;t=129s"><span class="play" aria-hidden="true"></span><span><strong>还是起不来，就脱一只板</strong><small>2:09 到 2:40，31 秒</small></span></a><p>没有杖就用手按后面的固定器。</p></div>
+  </div>
+  <p class="soft">停要停在边上，别停在窄处或别人看不见的地方。重新出发前，先看上方。前面的人有优先权，你负责避开他们。摔后膝盖或头不对劲，当天就停，去看医生。</p>
+</section>
+
+<section>
+  <h2>第 5 天能平行刹车吗</h2>
+  <p><strong>能，但看你指哪一种。</strong>在宽敞的缓蓝道上，中低速，至少一边能并着板停住：我觉得有机会，前提是第 3 天能学会横滑。在陡坡上、高速、说停就停、两边都行：5 天不现实，别拿它保命。这几天的保命招数一直是“转到朝上坡”。</p>
+  <figure>
+    <svg id="pstop" viewBox="0 0 340 330" role="img" aria-label="平行刹车四个动作：并板滑行，站高，双脚同转，下蹲立刃"></svg>
+    <ol class="steps">
+      <li><strong>并板滑，速度慢。</strong></li>
+      <li><strong>站高一点，</strong>板子变轻。</li>
+      <li><strong>双脚一起转横，</strong>胸口还朝坡下。</li>
+      <li><strong>膝盖弯下去，两块板同时往山里立，</strong>重量大半在下面那只脚。雪被刮起来，停。</li>
+    </ol>
+  </figure>
+  <p>它由三块拼成：转弯停、横滑、转脚。所以下面每天正好补一块。</p>
+
+  <div class="day">
+    <h3>第 3 天：横滑，学会“放”和“抓”</h3>
+    <figure>
+      <div class="two">
+        <svg id="grip" viewBox="0 0 170 150" role="img" aria-label="立刃：板子的上坡边切进雪里，停住"></svg>
+        <svg id="slip" viewBox="0 0 170 150" role="img" aria-label="放平：板底贴着坡面，横着往下滑"></svg>
+      </div>
+      <figcaption>板子横着站在坡上，从前面看过去。膝盖往山里靠，板边切进雪，停住。膝盖稍微往坡下松，板底放平，人就横着滑下去。</figcaption>
+    </figure>
+    <p>找一小段稍陡、人少的地方，太平了反而滑不动。胸口微微朝坡下，重量在下面那只脚。上面那只板最爱往外撇成犁式，留意它。双手照样端在身前，下坡侧的肩膀和手略低。</p>
+  <div class="clips">
+    <div class="clip" data-v="svdHhgdu0lY" data-s="28" data-e="66"><a href="https://www.youtube.com/watch?v=svdHhgdu0lY&amp;t=28s"><span class="play" aria-hidden="true"></span><span><strong>立刃停住，放平下滑</strong><small>0:28 到 1:06，38 秒</small></span></a><p>只看膝盖：往山上靠就停，往坡下松就滑。</p></div>
+    <div class="clip" data-v="svdHhgdu0lY" data-s="113" data-e="150"><a href="https://www.youtube.com/watch?v=svdHhgdu0lY&amp;t=113s"><span class="play" aria-hidden="true"></span><span><strong>重量放在下面那只脚</strong><small>1:53 到 2:30，37 秒</small></span></a><p>看她错误时往山里靠，改正时把下面的肩膀放低。</p></div>
+    <div class="clip" data-v="CLR0E_fGxgc" data-s="290" data-e="331"><a href="https://www.youtube.com/watch?v=CLR0E_fGxgc&amp;t=290s"><span class="play" aria-hidden="true"></span><span><strong>放、抓、放、抓</strong><small>4:50 到 5:31，41 秒</small></span></a><p>近看两块板：始终往同一个方向斜。</p></div>
+    <div class="clip" data-v="QXb9h8M2nys" data-s="449" data-e="521"><a href="https://www.youtube.com/watch?v=QXb9h8M2nys&amp;t=449s"><span class="play" aria-hidden="true"></span><span><strong>犁式转弯，末尾并板停</strong><small>7:29 到 8:41，72 秒</small></span></a><p>第 3 天的第二关。上面那条腿变轻了，板子才并过来。</p></div>
+  </div>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="d3a"><span><strong>放、抓、放、抓</strong><span>横滑两米，停住，连做 5 次。左右两边都要。</span></span></label></li>
+      <li><label><input type="checkbox" id="d3b"><span><strong>转弯末尾，上面那只板自己并过来</strong><span>外脚踩住，等里面那只脚变轻，再让它并拢。做到这一步，你已经在慢速平行停了。</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="day">
+    <h3>第 4 天：双脚一起转</h3>
+    <p>先横着滑，不朝下。站高，双脚往上坡方向一转，弯膝，立刃，停。身体留在原来的方向，像端着两杯水。熟了以后，出发角度才一点点朝下。第 4 天常常最累，也最容易受伤，下午腿软就收工。</p>
+  <div class="clips">
+    <div class="clip" data-v="0e7-mNDgIXw" data-s="21" data-e="58"><a href="https://www.youtube.com/watch?v=0e7-mNDgIXw&amp;t=21s"><span class="play" aria-hidden="true"></span><span><strong>横着滑，双脚一转，停</strong><small>0:21 到 0:58，37 秒</small></span></a><p>看顺序：站高，转脚，再压下去。身体和手一直没转。</p></div>
+    <div class="clip" data-v="0e7-mNDgIXw" data-s="60" data-e="88"><a href="https://www.youtube.com/watch?v=0e7-mNDgIXw&amp;t=60s"><span class="play" aria-hidden="true"></span><span><strong>换另一边，再快一点</strong><small>1:00 到 1:28，28 秒</small></span></a><p>速度稍快，雪会被刮起来。</p></div>
+  </div>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="d4a"><span><strong>横着滑，并板停</strong><span>好用的一边 5 次中 4 次，另一边 5 次中 2 次。</span></span></label></li>
+      <li><label><input type="checkbox" id="d4b"><span><strong>整条蓝道，弯弯转完</strong><span>中途没有一次是靠撑大腿硬刹的。</span></span></label></li>
+    </ul>
+  </div>
+
+  <div class="day">
+    <h3>第 5 天：把它拿下</h3>
+    <p>上午腿最新鲜时练，选宽、缓、软的雪，先确认上方没人。从斜着滑开始，每成功三次，出发方向再朝下一点。失败两次，就退回上一个角度。</p>
+    <ul class="checks">
+      <li><label><input type="checkbox" id="d5a"><span><strong>斜着往下滑，并板停，好用的一边</strong><span>5 次中 3 次，就算达成。</span></span></label></li>
+      <li><label><input type="checkbox" id="d5b"><span><strong>另一边也停住一次</strong><span>这是加分题。</span></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section id="fix">
+  <h2>哪里不对，对着改</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>你的感觉</th><th>多半是因为</th><th>下一趟只改这个</th></tr></thead>
+    <tbody>
+      <tr><td>一个弯比一个快</td><td>没转完就换弯</td><td>每个弯横过来，数“一、二”再换</td></tr>
+      <tr><td>想转，板子不听</td><td>后坐，或刃立得太狠</td><td>压靴舌，脚下放平一点，用脚尖指方向</td></tr>
+      <tr><td>只会往一边转</td><td>另一边不敢踩外脚</td><td>弱的那边单独练，转一个停一次</td></tr>
+      <tr><td>板头交叉</td><td>两脚太近，或重量不均</td><td>板尖之间留一个苹果的距离</td></tr>
+      <tr><td>大腿烧</td><td>后坐，一直撑大犁式</td><td>站高些，用转弯减速，横着时放松</td></tr>
+      <tr><td>身体先转，板子没跟上</td><td>用肩膀甩</td><td>胸口朝坡下，只转腿</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>让教练替你盯这一件事</h2>
+  <p>团课里，问得具体的人得到的指导最多。上课前说：</p>
+  <div class="say" lang="en">
+    <p>“I can stop on the easy slope, but I speed up when it gets steeper. Can you watch if I finish my turns, and if I lean back?”</p>
+    <p>“Could I do this slope once more before we move up?”</p>
+    <p>“I'd love to try a parallel stop by the last day. Can we do some side-slipping?”</p>
+  </div>
+  <p class="soft">教练常说的词：snowplough / wedge / pizza 犁式，outside ski / downhill ski 外侧板、下坡板，edge 立刃，flat 放平，side-slip 横滑，traverse 横着穿过雪道，fall line 正下坡方向。</p>
+</section>
+
+<section>
+  <h2>片段来自哪里</h2>
+  <p class="soft">真人示范都在原频道播放：Inspirational Skiing、Maison Sport、Alpine Tutorials with George、Ski with Emily、SKNG Ski School、REI。动画、图解和练法是给你单独做的。</p>
+</section>
+
+<section>
+  <h2>每晚复盘，我来改第二天</h2>
+  <p>我看不到你滑，所以靠你这几句话判断。滑完填一下，复制发给我，我据此调整第二天的练法。有同学帮你拍 10 秒视频的话，截几张图一起发来，从侧面拍最有用。</p>
+  <label for="log">今天的情况</label>
+  <textarea id="log"></textarea>
+  <div class="seg"><button type="button" class="main" id="copy">复制，发给 Claude</button></div>
+  <p class="soft" id="msg" role="status"></p>
+</section>
+
+</main>
+<script>
+const $=id=>document.getElementById(id), css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const rad=d=>d*Math.PI/180;
+
+/* ---------- drawings ---------- */
+// Skier seen from above. Base pose faces downhill (+y); the skier's right is -x.
+function skier(x,y,deg,wedge,strong,s=1.25){
+  const tail=5+wedge*13, c=k=>strong===k||strong==='both'?'stroke="var(--pole)" stroke-width="5"':'stroke="var(--ink)" stroke-width="3"';
+  return `<g transform="translate(${x} ${y}) rotate(${-deg}) scale(${s})" stroke-linecap="round">
+  <line x1="${-tail}" y1="-17" x2="-4.5" y2="19" ${c('R')}/><line x1="${tail}" y1="-17" x2="4.5" y2="19" ${c('L')}/>
+  <circle r="6" cy="-1" fill="var(--piste)"/></g>`;
+}
+const num=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="11" fill="var(--ink)"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--snow)">${n}</text>`;
+const downhill=(x,y)=>`<g stroke="var(--soft)" stroke-width="2" fill="none"><path d="M${x} ${y}v44m-6-8l6 8 6-8"/></g><text x="${x}" y="${y-8}" text-anchor="middle" font-size="13" style="fill:var(--soft)">下坡</text>`;
+(function(){
+  const R=148,P=t=>[185+R*(Math.cos(rad(78))-Math.cos(rad(t))),52+R*(Math.sin(rad(t))+Math.sin(rad(78)))];
+  let d='';for(let t=-78;t<=104;t+=2)d+=(d?'L':'M')+P(t).map(v=>v.toFixed(1)).join(' ');
+  const ph=[[-78,.35,'L',34,-24],[-38,.6,'R',-32,-20],[0,.75,'R',-44,0],[48,.7,'R',-34,30],[96,.3,'R',46,-6]];
+  $('turn').innerHTML=downhill(312,40)+`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="12" stroke-linecap="round"/>`+
+   ph.map(([t,w,o,dx,dy],i)=>{const[x,y]=P(t);return skier(x,y,t,w,o)+num(x+dx,y+dy,i+1)}).join('')+
+   `<text x="112" y="${P(0)[1]-6}" font-size="14">最快，别后坐</text><text x="112" y="${P(0)[1]+14}" font-size="14">压住靴舌</text><text x="198" y="388" font-size="14">横过来，慢了</text>`;
+})();
+$('pstop').innerHTML=downhill(312,40)+
+ skier(80,42,18,0,'')+num(38,42,1)+`<text x="128" y="47" font-size="14">并板滑行</text>`+
+ skier(100,118,18,0,'',1.45)+num(38,118,2)+`<text x="148" y="123" font-size="14">站高，板变轻</text>`+
+ skier(122,196,58,0,'')+num(38,196,3)+`<text x="170" y="200" font-size="14">双脚同转</text>`+
+ `<g fill="var(--piste)" opacity=".45"><circle cx="112" cy="300" r="4"/><circle cx="128" cy="308" r="5"/><circle cx="146" cy="304" r="4"/><circle cx="162" cy="311" r="3"/><circle cx="100" cy="310" r="3"/></g>`+
+ skier(132,272,90,0,'both')+num(38,272,4)+`<text x="182" y="277" font-size="14">弯膝立刃，停</text>`;
+
+(function(){
+  const l=(x1,y1,x2,y2,o)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--${o?'pole':'ink'})" stroke-width="${o?5:4}" stroke-linecap="round"/>`;
+  const up=(x,y,h)=>`<path d="M${x} ${y}v${-h}m-6 8l6-8 6 8" fill="none" stroke="var(--piste)" stroke-width="3" stroke-linecap="round"/>`;
+  const v=y=>l(166,y,144,y-42,1)+l(176,y,198,y-42,1);
+  const h=y=>l(248,y,316,y,1)+l(248,y+13,316,y+13,1);
+  const t=(x,a,b)=>`<text x="${x}" y="18" text-anchor="middle" font-size="15" font-weight="700">${a}</text><text x="${x}" y="37" text-anchor="middle" font-size="13" style="fill:var(--soft)">${b}</text>`;
+  $('walk').innerHTML=t(56,'拖着滑','平地')+t(171,'外八字','小上坡')+t(282,'横着上','更陡')+
+   l(42,170,42,104,0)+l(62,200,62,134,1)+up(84,150,48)+
+   v(212)+v(162)+v(112)+up(216,162,48)+h(196)+h(150)+h(104)+up(333,162,48);
+})();
+function pose(id,good,hand,label){
+  const j=good?{k:[15,-31],h:[-4,-60],s:[15,-95],d:[22,-113],e:[45,-76],c:2}:{k:[13,-33],h:[-31,-46],s:[-27,-87],d:[-25,-106],e:[8,-72],c:-27};
+  if(hand)j.e=hand;const col=good?'var(--good)':'var(--pole)',p=a=>a.join(' ');
+  $(id).innerHTML=`<text x="8" y="20" font-size="15" font-weight="700" style="fill:${col}">${label||(good?'对：压靴舌':'错：后坐')}</text>
+  <g transform="translate(${good?76:88} 150) rotate(13)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-90 5H100" stroke="var(--line)" stroke-width="4"/><path d="M-50 0H52q8 0 11-7" stroke="var(--ink)" stroke-width="4"/>
+  <path d="M0 -5L${p(j.k)}L${p(j.h)}L${p(j.s)}L${p(j.e)}" stroke="var(--piste)" stroke-width="8"/>
+  <path d="M-3 -4L0 -8 7 -22" stroke="var(--ink)" stroke-width="13"/>
+  <circle cx="${j.d[0]}" cy="${j.d[1]}" r="10" fill="var(--piste)"/>
+  <path d="M${j.c} -62V14" stroke="${col}" stroke-width="2.5" stroke-dasharray="5 6"/><circle cx="${j.c}" cy="17" r="5" fill="${col}"/></g>`;
+}
+pose('bad',false);pose('ok',true);
+pose('hb',false,[-46,-52],'错：手在身后');pose('hg',true,[46,-74],'对：端托盘');
+
+// Skier from behind, so left on screen is the viewer's left. side: +1 = right foot is the outside foot.
+// load: -1..1 (weight to the right), tilt: -1..1 (shoulders tipped to the right), roll: ground, right side lower when positive
+function rear({load,tilt,roll,bend,wedge}){
+  const t=Math.tan(rad(roll)),gy=x=>x*t,sp=25+wedge*8,fR=[sp,gy(sp)],fL=[-sp,gy(-sp)];
+  const hip=[7*load,-66+bend*13+gy(7*load)],a=rad(15*tilt),n=[hip[0]+46*Math.sin(a),hip[1]-46*Math.cos(a)];
+  const sh=d=>[n[0]+d*19*Math.cos(a),n[1]+d*19*Math.sin(a)+4],el=d=>[n[0]+d*36,n[1]+26+d*13*tilt],ha=d=>[n[0]+d*41,n[1]+34+d*18*tilt];
+  const kn=(f,d)=>[(hip[0]+d*8+f[0])/2+d*3*(1-bend),(hip[1]+f[1])/2-4];
+  const ski=(f,d)=>[[f[0]+d*(2+wedge*9),f[1]+9],[f[0]-d*wedge*9,f[1]-15]];
+  return{gy,fR,fL,hip,n,head:[n[0]+17*Math.sin(a),n[1]-19],arms:[1,-1].map(d=>[sh(d),el(d),ha(d)]),legs:[[fR,1],[fL,-1]].map(([f,d])=>[[hip[0]+d*8,hip[1]],kn(f,d),[f[0],f[1]-5]]),skis:[ski(fR,1),ski(fL,-1)]};
+}
+function rearSvg(id,o,good,label){
+  const q=rear(o),L=a=>'M'+a.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L'),col=good?'var(--good)':'var(--pole)',bar=(f,w,d)=>`<rect x="${f[0]-8}" y="${f[1]+13}" width="16" height="${6+w*22}" rx="3" fill="${w>.5?'var(--pole)':'var(--soft)'}"/>`;
+  $(id).innerHTML=`<text x="8" y="20" font-size="15" font-weight="700" style="fill:${col}">${label}</text><g transform="translate(85 154) scale(.84)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-85 ${q.gy(-85)+8}L85 ${q.gy(85)+8}" stroke="var(--line)" stroke-width="4"/>${bar(q.fR,(1+o.load)/2)}${bar(q.fL,(1-o.load)/2)}
+  ${q.skis.map(k=>`<path d="${L(k)}" stroke="var(--ink)" stroke-width="5"/>`).join('')}
+  <path d="${q.legs.map(L).join('')}" stroke="var(--piste)" stroke-width="9"/><path d="${L([q.hip,q.n])}" stroke="var(--piste)" stroke-width="20"/>
+  <path d="${q.arms.map(L).join('')}" stroke="var(--piste)" stroke-width="7"/>${q.arms.map(a=>`<circle cx="${a[2][0]}" cy="${a[2][1]}" r="6" fill="var(--ink)"/>`).join('')}
+  <circle cx="${q.head[0]}" cy="${q.head[1]}" r="11" fill="var(--piste)"/></g>`;
+}
+rearSvg('lb',{load:-.8,tilt:-1,roll:6,bend:.2,wedge:.7},false,'错：往弯里倒');
+rearSvg('lg',{load:.8,tilt:1,roll:6,bend:.7,wedge:.7},true,'对：压住外侧');
+function chest(id,ski,ch,good,label){
+  const col=good?'var(--good)':'var(--pole)';
+  $(id).innerHTML=`<text x="8" y="20" font-size="15" font-weight="700" style="fill:${col}">${label}</text>`+skier(82,88,ski,.35,'R',1.7).replace('<circle r="6" cy="-1" fill="var(--piste)"/>','')+
+  `<g transform="translate(82 88) rotate(${-ch})" stroke="var(--piste)" fill="none" stroke-linecap="round" stroke-width="5"><path d="M-22 0H22" stroke-width="13"/><path d="M0 8V50m-8-9l8 9 8-9"/></g><circle cx="82" cy="88" r="9" fill="var(--ink)"/>`;
+}
+chest('cb',28,88,false,'错：肩膀先甩');chest('cg',72,34,true,'对：脚先转');
+
+// Skis across the hill, seen from the front; downhill is to the right.
+function edge(id,grip){
+  const a=20,t=Math.tan(rad(a)),X=[62,96],Y=x=>66+x*t*.95,r=grip?2:a,col=grip?'var(--good)':'var(--pole)';
+  const hip=grip?[74,32]:[84,34];
+  $(id).innerHTML=`<text x="8" y="18" font-size="15" font-weight="700" style="fill:${col}">${grip?'立刃：抓住':'放平：横滑'}</text>
+  <path d="M0 66L170 ${Y(170)}V150H0Z" fill="var(--tint)"/>
+  <g stroke="var(--piste)" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round">${X.map(x=>`<path d="M${hip}L${grip?x-5:x+4} ${(hip[1]+Y(x))/2}L${x} ${Y(x)-8}"/>`).join('')}</g>
+  ${X.map(x=>`<g transform="translate(${x} ${Y(x)-(grip?1:3)}) rotate(${r})"><rect x="-13" y="-3" width="26" height="6" rx="1.5" fill="var(--ink)"/></g>`).join('')}
+  ${grip?'':`<path d="M118 ${Y(118)-22}l32 ${32*t}m-10 -11l10 11-14 4" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/>`}`;
+}
+edge('grip',true);edge('slip',false);
+
+/* ---------- slope simulator ---------- */
+const DIST=66,DT=1/60;
+const kinds=[{A:0,L:20,mu:.15,skid:0,min:0},{A:36,L:15,mu:.09,skid:.03,min:1.1},{A:88,L:27,mu:.09,skid:.05,min:1.1}];
+function run(k,slope){ // point mass on a prescribed path: gravity along the path, sliding friction, drag
+  let v=1.5,s=0,x=0,y=0,t=0,p=[];const a=rad(slope);
+  while(y<DIST&&t<240){
+    const h=rad(k.A)*Math.sin(2*Math.PI*s/k.L+(k.A?Math.PI/2:0));
+    v+=DT*(9.81*(Math.sin(a)*Math.cos(h)-(k.mu+k.skid*Math.abs(Math.sin(h)))*Math.cos(a))-.02*v*v);
+    v=Math.max(v,k.min);p.push([x,y,v,h]);
+    if(v<=0)break;
+    s+=v*DT;x+=v*Math.sin(h)*DT;y+=v*Math.cos(h)*DT;t+=DT;
+  }
+  const xs=p.map(q=>q[0]),m=(Math.min(...xs)+Math.max(...xs))/2;p.forEach(q=>q[0]-=m);
+  p.stopped=v<=0;return p;
+}
+let runs,start=0;const cv=$('sim'),g=cv.getContext('2d'),W=cv.width,H=cv.height,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mix=v=>{const f=Math.min(1,Math.max(0,(v-1.3)/4.2)),c=[[38,120,220],[240,95,25]];return `rgb(${c[0].map((q,i)=>Math.round(q+(c[1][i]-q)*f)).join(' ')})`};
+function setSlope(a){runs=kinds.map(k=>run(k,a));start=performance.now();
+  document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==a));if(still)draw(start+1e6)}
+function draw(now){
+  const S=(H-90)/DIST,el=Math.max(0,now-start)/1000*1.6;
+  g.fillStyle=css('--tint');g.fillRect(0,0,W,H);
+  g.strokeStyle=css('--line');g.lineWidth=3;[1,2].forEach(i=>{g.beginPath();g.moveTo(W*i/3,0);g.lineTo(W*i/3,H);g.stroke()});
+  runs.forEach((p,i)=>{
+    const cx=W*(i+.5)/3,X=q=>cx+q[0]*S,Y=q=>45+q[1]*S;
+    g.lineWidth=9;g.lineCap='round';
+    for(let j=0;j<p.length-6;j+=6){const q=p[j],r=p[j+6];g.strokeStyle=mix(q[2]);g.beginPath();g.moveTo(X(q),Y(q));g.lineTo(X(r),Y(r));g.stroke()}
+    const n=Math.min(p.length-1,Math.floor(el/DT)),q=p[n],done=n===p.length-1;
+    g.save();g.translate(X(q),Y(q));g.rotate(-q[3]);g.strokeStyle=css('--ink');g.lineWidth=6;
+    const w=i?15:26;g.beginPath();g.moveTo(-w,-22);g.lineTo(-6,24);g.moveTo(w,-22);g.lineTo(6,24);g.stroke();
+    g.fillStyle=css('--pole');g.beginPath();g.arc(0,0,11,0,7);g.fill();g.restore();
+    const kmh=u=>Math.round(u*3.6);
+    $('o'+i).textContent=done?(p.stopped?'停住了':`到底 ${kmh(p.slice(-300).reduce((m,r)=>Math.max(m,r[2]),0))} km/h`):`${kmh(q[2])} km/h`;
+  });
+  return el>Math.min(45,Math.max(...runs.map(p=>p.length*DT))+3);
+}
+function loop(t){if(draw(t))start=t;requestAnimationFrame(loop)}
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>setSlope(+b.dataset.a)));
+setSlope(12);if(!still)requestAnimationFrame(loop);
+
+/* ---------- follow-along coach: one left turn, one right turn, seen from behind ---------- */
+const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+let cp=still?.6:0,rate=.55,paused=still,last=0;const cc=$('coach'),k=cc.getContext('2d');
+function txt(c,s,x,y,size,color,al='center',w=700){c.font=`${w} ${size}px "Noto Sans SC","Microsoft YaHei",sans-serif`;c.fillStyle=color;c.textAlign=al;c.fillText(s,x,y)}
+function drawCoach(){
+  const turn=Math.floor(cp)%2,u=cp%1,d=turn?-1:1; // d=+1: left turn, right foot outside
+  const th=-82+164*smooth(.02,.86,u),w=smooth(.1,.42,u),load=d*(-.62+1.45*w),tilt=d*(-.55+1.45*w);
+  const q=rear({load:Math.max(-.9,Math.min(.9,load)),tilt:Math.max(-1,Math.min(1,tilt)),roll:d*13*Math.sin(rad(th)),bend:.55-.5*Math.sin(Math.PI*smooth(0,.32,u))+.35*smooth(.35,.7,u),wedge:.75});
+  const word=u<.2?'放':u<.78?'踩':'横',tip=u<.2?'站高一点，板头慢慢朝下':u<.78?(d>0?'踩右脚，右手往下':'踩左脚，左手往下'):'板子横了，慢了，再换弯';
+  const I=css('--ink'),B=css('--piste'),O=css('--pole'),S=css('--soft'),Ln=css('--line');
+  k.fillStyle=css('--tint');k.fillRect(0,0,660,700);
+  txt(k,word,90,128,104,O);txt(k,d>0?'左转':'右转',90,176,30,I);txt(k,tip,330,676,30,I);
+  // map, in the skier's own view: downhill is up
+  k.save();k.translate(560,150);txt(k,'坡下 ↑',0,-112,20,S);
+  k.strokeStyle=Ln;k.lineWidth=10;k.lineCap='round';k.beginPath();
+  const R=62,at=a=>[d*R*(Math.cos(rad(a))-Math.cos(rad(82)))-d*40,-R*(Math.sin(rad(a))+Math.sin(rad(82)))+R];
+  for(let a=-82;a<=82;a+=4){const[x,y]=at(a);a===-82?k.moveTo(x,y):k.lineTo(x,y)}k.stroke();
+  const[mx,my]=at(th);k.translate(mx,my);k.rotate(-d*rad(th));k.strokeStyle=I;k.lineWidth=5;k.beginPath();k.moveTo(-15,15);k.lineTo(-4,-17);k.moveTo(15,15);k.lineTo(4,-17);k.stroke();k.fillStyle=O;k.beginPath();k.arc(0,0,7,0,7);k.fill();k.restore();
+  // body
+  k.save();k.translate(330,480);k.scale(2.55,2.55);k.lineJoin='round';k.lineCap='round';
+  const pl=(a,c,lw)=>{k.strokeStyle=c;k.lineWidth=lw;k.beginPath();a.forEach((p,i)=>i?k.lineTo(...p):k.moveTo(...p));k.stroke()};
+  pl([[-120,q.gy(-120)+9],[120,q.gy(120)+9]],Ln,4);
+  [[q.fR,1],[q.fL,-1]].forEach(([f,g])=>{const v=(1+g*Math.max(-.9,Math.min(.9,load)))/2;k.fillStyle=v>.5?O:S;k.fillRect(f[0]-9,f[1]+14,18,5+v*24)});
+  q.skis.forEach(a=>pl(a,I,5));q.legs.forEach(a=>pl(a,B,9));pl([q.hip,q.n],B,20);q.arms.forEach(a=>{pl(a,B,7);k.fillStyle=I;k.beginPath();k.arc(...a[2],6,0,7);k.fill()});
+  k.fillStyle=B;k.beginPath();k.arc(...q.head,11,0,7);k.fill();k.restore();
+  txt(k,'左脚',150,560,24,S);txt(k,'右脚',510,560,24,S);
+}
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{rate=+b.dataset.r;document.querySelectorAll('[data-r]').forEach(o=>o.setAttribute('aria-pressed',o===b))}));
+$('hold').addEventListener('click',()=>{paused=!paused;$('hold').textContent=paused?'继续':'暂停'});if(still)$('hold').textContent='继续';
+
+/* ---------- crossing a dip: energy decides whether you reach the far side ---------- */
+const pc=$('pit'),m=pc.getContext('2d'),ground=x=>205+62*Math.exp(-(((x-330)/85)**2)),PIT=[1,0].map(ok=>{
+  let x=60,v=ok?150:96,t=0,a=[];for(;t<(ok?5:4.6);t+=1/60){const s=(ground(x+2)-ground(x-2))/4;v+=(215*s/Math.hypot(1,s)-(Math.abs(v)>2?Math.sign(v)*7:0))/60;if(!ok&&x<330)v=Math.min(v,ok?999:118);x+=v/Math.hypot(1,s)/60;a.push([x,v]);if(ok&&x>600)break;if(!ok&&v<-26)break}return a});
+let pt=0;
+function drawPit(){
+  const A=PIT[0].length/60+1.2,B1=PIT[1].length/60,T=A+B1+3.4,tt=pt%T,ok=tt<A,a=PIT[ok?0:1],n=Math.min(a.length-1,Math.floor((ok?tt:tt-A)*60)),[x,v]=a[n],save=!ok&&tt>A+B1;
+  const I=css('--ink'),Bl=css('--piste'),O=css('--pole'),G=css('--good');
+  m.fillStyle=css('--tint');m.fillRect(0,0,660,330);m.fillStyle=css('--sheet');m.beginPath();m.moveTo(0,330);for(let i=0;i<=660;i+=6)m.lineTo(i,ground(i));m.lineTo(660,330);m.fill();
+  const climb=save?Math.min(1,Math.max(0,(tt-A-B1-.7)/2.4)):0,X=save?x+climb*(470-x):x,step=save?Math.abs(Math.sin(climb*Math.PI*6))*5:0,s=(ground(X+3)-ground(X-3))/6;
+  const msg=ok?['膝盖放软，压靴舌，不刹车',G]:!save?(v<0?['开始往回溜！',O]:['进坑前刹了车，速度不够',O]):climb===0?['马上把板子横过来',O]:['横着一步一步上去',G];
+  txt(m,msg[0],330,44,28,msg[1]);
+  const crouch=ok?Math.min(1,Math.abs(s)*1.5)*9:0;
+  m.save();m.translate(X,ground(X)-step);m.lineCap='round';m.lineJoin='round';
+  const ln=(p,c,w)=>{m.strokeStyle=c;m.lineWidth=w;m.beginPath();p.forEach((q,i)=>i?m.lineTo(...q):m.moveTo(...q));m.stroke()};
+  if(save){ln([[-14,ground(X-10)-ground(X)-2],[-4,ground(X-10)-ground(X)-3]],I,6);ln([[8,ground(X+12)-ground(X)-3],[18,ground(X+12)-ground(X)-4]],I,6);ln([[-8,ground(X-10)-ground(X)-6],[-6,-34],[2,-54],[12,-30],[13,ground(X+12)-ground(X)-6]],Bl,8);ln([[2,-54],[4,-84]],Bl,16);ln([[4,-80],[-18,-62]],Bl,6);ln([[4,-80],[28,-64]],Bl,6);m.fillStyle=Bl;m.beginPath();m.arc(5,-104,10,0,7);m.fill()}
+  else{m.rotate(Math.atan(s));ln([[-44,-3],[42,-3],[50,-9]],I,5);const b=!ok&&v<20?-14:0;ln([[0,-6],[14,-28+crouch*.5],[-4+b,-52+crouch],[14+b,-84+crouch],[38+b,-66+crouch]],Bl,8);m.fillStyle=Bl;m.beginPath();m.arc(20+b,-101+crouch,10,0,7);m.fill()}
+  m.restore();
+}
+function anim(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!paused)cp=(cp+dt*rate/2.6)%2;pt+=dt;drawCoach();drawPit();requestAnimationFrame(anim)}
+if(still){const redraw=()=>{cp=(cp+.2)%2;drawCoach()};pt=1.6;drawCoach();drawPit();$('hold').textContent='下一步';$('hold').onclick=redraw}else{cp=.55;pt=1.2;requestAnimationFrame(anim)}
+
+/* ---------- clips: inline players when served from this computer, links elsewhere ---------- */
+if(location.protocol==='http:'||location.hostname.endsWith('.github.io')){ // anywhere that allows YouTube players; claude.ai does not
+  $('vhint').textContent='橙色条是真人示范，点一下就在原地播放，只播关键那几十秒，自动循环，可以慢放，默认静音。英文讲解，要看什么我都用中文写在下面。';
+  const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';document.head.append(api);
+  let playing=null;
+  document.querySelectorAll('.clip').forEach(c=>{const a=c.querySelector('a'),{v,s,e}=c.dataset;
+    a.addEventListener('click',ev=>{if(!(window.YT&&YT.Player))return;ev.preventDefault();
+      const box=document.createElement('div'),h=document.createElement('div'),bar=document.createElement('div');box.append(h);bar.className='seg';a.after(box,bar);a.querySelector('.play').remove();a.addEventListener('click',x=>x.preventDefault());a.removeAttribute('href');
+      const p=new YT.Player(h,{videoId:v,playerVars:{start:+s,rel:0,playsinline:1,autoplay:1,mute:1},events:{onReady:()=>{p.playVideo();setInterval(()=>{if(p.getPlayerState()===1&&(p.getCurrentTime()>=+e||p.getCurrentTime()<s-2))p.seekTo(+s,true)},200)},onStateChange:x=>{if(x.data===1){if(playing&&playing!==p)playing.pauseVideo();playing=p}}}});
+      [['开声音',b=>{const m=p.isMuted();m?p.unMute():p.mute();b.textContent=m?'静音':'开声音'}],['从头再看',()=>{p.seekTo(+s,true);p.playVideo()}],['半速',b=>{const slow=p.getPlaybackRate()===1;p.setPlaybackRate(slow?.5:1);b.textContent=slow?'原速':'半速'}]].forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>f(b);bar.append(b)});
+    },{once:true})});
+}else document.querySelectorAll('.clip a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+
+/* ---------- saved ticks and nightly log (this browser only) ---------- */
+const store={get(k){try{return localStorage.getItem('ski-'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('ski-'+k,v)}catch(e){}}};
+document.querySelectorAll('.checks input').forEach(c=>{c.checked=store.get(c.id)==='1';c.addEventListener('change',()=>store.set(c.id,c.checked?'1':'0'))});
+const blank='第几天：\n今天的坡（绿 / 蓝 / 红，觉得陡吗）：\n三个字做到几个（压 / 踩 / 横）：\n平地走路和过小坑顺不顺：\n哪一边的弯更难：\n什么时候慌了，当时板头朝哪：\n教练说了我什么：\n明天课上要学什么：\n身体（腿、膝盖、累不累）：';
+$('log').value=store.get('log')??blank;
+$('log').addEventListener('input',e=>store.set('log',e.target.value));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('log').value);$('msg').textContent='已复制，回到对话里粘贴。'}catch(e){$('log').select();$('msg').textContent='没能自动复制。文字已选中，请手动复制。'}});
+if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
