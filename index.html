@@ -87,6 +87,9 @@ html.wide{overflow:hidden;background:#000}html.wide body{background:#000}
 .screen.full .seg{grid-area:1/2/3/3;flex-direction:column;justify-content:center;flex-wrap:nowrap;padding-right:8px}
 .screen.full button{background:#1c1c1c;border-color:#555;color:#fff;padding:12px 10px}
 .screen.full .shut{display:block}
+.new{display:inline-block;background:var(--pole);color:var(--snow);font-size:13px;font-weight:700;line-height:1;padding:4px 7px;border-radius:6px;margin-right:7px;vertical-align:2px}
+.fresh{border:2.5px solid var(--pole);background:var(--sheet);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.fresh .plan a{grid-template-columns:74px 1fr}.fresh .plan b{color:var(--pole)}.fresh .plan li:last-child a{border-bottom:0;padding-bottom:0}
 .plan{list-style:none;padding:0;border-top:1px solid var(--line)}
 .plan a{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .plan b{color:var(--piste);font-variant-numeric:tabular-nums}
@@ -100,6 +103,16 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
 <header>
   <h1>滑雪补课</h1>
   <p>第 2 天滑完了。右转停得住，这是真进步。现在卡在<strong>左转</strong>，今晚先看懂怎么改，明天在缓坡练顺，再上陡的。</p>
+  <div class="fresh" id="new">
+    <h3><span class="new">新</span>12 月 22 日晚上新加的</h3>
+    <ol class="plan">
+      <li><a href="#clip-32"><b>▶ 视频 1</b><span>体重压在里面那条腿，和换到外面</span></a></li>
+      <li><a href="#clip-33"><b>▶ 视频 2</b><span>里面那只脚，轻轻抬一下</span></a></li>
+      <li><a href="#clip-34"><b>▶ 视频 3</b><span>立得太多，板子就锁住了</span></a></li>
+      <li><a href="#left"><b>讲解</b><span>左转转不上来，怎么改</span></a></li>
+      <li><a href="#day3"><b>明天</b><span>第 3 天：先补左转，再学横滑</span></a></li>
+    </ol>
+  </div>
   <ul class="cues" aria-label="一直要做的一个字，加每个弯的三拍">
     <li><b>压</b><div><strong>从头到尾：小腿贴住雪靴前面</strong><span>一害怕人就往后坐，板子就不听话了。双手放在身前，自己看得见手套。</span></div></li>
     <li><b>起</b><div><strong>第一拍：人站高一点，开始转</strong><span>两只脚一样重，两条腿一起往要去的方向拧。</span></div></li>
@@ -135,7 +148,7 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
 </header>
 
 <section id="left">
-  <h2>左转转不上来，怎么改</h2>
+  <h2><span class="new">新</span>左转转不上来，怎么改</h2>
   <p>左转转不上来，里面那只脚也转不动，这两件事多半是同一个原因：<strong>左转的时候，体重还留在左脚上。</strong></p>
   <p>右转踩左脚，你踩得住，所以没问题。左转该换右脚踩。右脚没踩够，人就转不过来。左脚没变轻，左板被你的体重压在雪里，当然拧不动。</p>
   <p>坡越陡越明显，因为人一怕就往山上靠。左转到后半段，靠山那边正好是左边，体重就又回到左脚了。</p>
@@ -151,9 +164,9 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
     <li><strong>两只脚尖一起往左指，直到板子横过来。</strong>左脚转不动，别使劲掰它。先把右脚再踩重一点，左脚自己就松了。</li>
   </ol>
   <div class="clips">
-    <div class="clip" id="clip-32" data-v="CLR0E_fGxgc" data-s="104" data-e="143"><a href="https://wei6cn.github.io/ski-course/#clip-32"><span class="play" aria-hidden="true"></span><span><strong>体重压在里面那条腿，和换到外面</strong><small>39 秒，自动循环</small></span></a><p>箭头指的就是那条卡住的腿。后半段他把体重换到外面，里面那只板马上就活了。他讲的是两板并排，你先不用学并排，只看里面那条腿怎么变轻。</p></div>
-    <div class="clip" id="clip-33" data-v="CLR0E_fGxgc" data-s="145" data-e="178"><a href="https://wei6cn.github.io/ski-course/#clip-33"><span class="play" aria-hidden="true"></span><span><strong>里面那只脚，轻轻抬一下</strong><small>33 秒，自动循环</small></span></a><p>先站着抬，再直着滑的时候抬，最后转弯时抬。能抬起来，说明体重真的在外侧脚上。你只抬脚跟，板头留在雪上。</p></div>
-    <div class="clip" id="clip-34" data-v="FvMpcVu0O_o" data-s="50" data-e="98"><a href="https://wei6cn.github.io/ski-course/#clip-34"><span class="play" aria-hidden="true"></span><span><strong>立得太多，板子就锁住了</strong><small>48 秒，自动循环</small></span></a><p>他先把板子立得很斜，脚尖就指不动了。然后把靴子想成一杯热巧克力，只往外倒一点点，脚尖又能指方向了。右脚也一样：踩重，但别把板子立得太斜。</p></div>
+    <div class="clip" id="clip-32" data-v="CLR0E_fGxgc" data-s="104" data-e="143"><a href="https://wei6cn.github.io/ski-course/#clip-32"><span class="play" aria-hidden="true"></span><span><strong><span class="new">新</span>视频 1：体重压在里面那条腿，和换到外面</strong><small>39 秒，自动循环</small></span></a><p>箭头指的就是那条卡住的腿。后半段他把体重换到外面，里面那只板马上就活了。他讲的是两板并排，你先不用学并排，只看里面那条腿怎么变轻。</p></div>
+    <div class="clip" id="clip-33" data-v="CLR0E_fGxgc" data-s="145" data-e="178"><a href="https://wei6cn.github.io/ski-course/#clip-33"><span class="play" aria-hidden="true"></span><span><strong><span class="new">新</span>视频 2：里面那只脚，轻轻抬一下</strong><small>33 秒，自动循环</small></span></a><p>先站着抬，再直着滑的时候抬，最后转弯时抬。能抬起来，说明体重真的在外侧脚上。你只抬脚跟，板头留在雪上。</p></div>
+    <div class="clip" id="clip-34" data-v="FvMpcVu0O_o" data-s="50" data-e="98"><a href="https://wei6cn.github.io/ski-course/#clip-34"><span class="play" aria-hidden="true"></span><span><strong><span class="new">新</span>视频 3：立得太多，板子就锁住了</strong><small>48 秒，自动循环</small></span></a><p>他先把板子立得很斜，脚尖就指不动了。然后把靴子想成一杯热巧克力，只往外倒一点点，脚尖又能指方向了。右脚也一样：踩重，但别把板子立得太斜。</p></div>
   </div>
   <h3>先在缓坡滑两趟，看你是哪一种</h3>
   <div class="wrap"><table>
@@ -524,7 +537,7 @@ textarea{width:100%;min-height:210px;font:400 15px/1.7 var(--body);color:var(--i
 <section id="later">
   <h2>第 3 到第 5 天</h2>
   <div class="day" id="day3">
-    <h3>第 3 天：先补左转，再学横滑</h3>
+    <h3><span class="new">新</span>第 3 天：先补左转，再学横滑</h3>
     <p><strong>头 20 分钟，在缓坡补左转，</strong>照<a href="#left">这里的三样</a>做。左右一样稳了，再学横滑。</p>
     <p>横滑也正好治你的左转。坡底在你右手边时，体重就要踩在右脚上，跟左转一模一样。<strong>这一边多做一倍。</strong></p>
     <p>横滑，就是板子一直横着，人慢慢往坡下滑。板底放平就滑，钢边咬住雪就停。</p>
